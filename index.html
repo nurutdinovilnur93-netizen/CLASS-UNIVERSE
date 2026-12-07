@@ -235,17 +235,43 @@ const SUPABASE_URL = 'https://iluagtxeqfzzobrlpblq.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_IfQ0hxAPFjtJZ1d6RZhxbg_9VCgSejK';
 
 const db = window.supabase?.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+if (!db) {
+  console.error('Supabase не загрузился. Проверь подключение библиотеки.');
+}
+
 const KEY = 'class_universe_complete_v1';
+
 const defaults = {
- name:'Ученик',bio:'',points:0,posts:[],messages:[],events:[],
- done:[],games:0,goal:'',notes:''
+ name:'Ученик',
+ bio:'',
+if (!db) {
+  console.error('Supabase не загрузился. Проверь подключение библиотеки.');
+}
+
+const KEY = 'class_universe_complete_v1';
+
+const defaults = {
+ name:'Ученик',
+ bio:'',
+ points:0,
+ posts:[],
+ messages:[],
+ events:[],
+ done:[],
+ games:0,
+ goal:'',
+ notes:''
 };
+
 let data;
+
 try {
  data = {...defaults,...JSON.parse(localStorage.getItem(KEY) || '{}')};
 } catch(e) {
  data = {...defaults};
 }
+
 let cloudReady = false;
 let cleanup = null;
 let interval = null, elapsed = 0, started = 0;
