@@ -9,76 +9,284 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-:root{--bg:#070707;--panel:#101010;--panel2:#171717;--line:#252525;--text:#fff;--muted:#888;--purple:#a78bfa;--green:#76e0a5}
+
+:root{
+ --bg:#080808;
+ --panel:rgba(22,22,22,.82);
+ --panel2:#1b1b1b;
+ --line:rgba(255,255,255,.09);
+ --text:#f4f4f4;
+ --muted:#898989;
+ --silver:#d5d5d5;
+ --silver2:#a5a5a5;
+ --green:#91c9a5;
+ --danger:#b77d7d;
+}
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ color:var(--text);
+ background:
+  radial-gradient(ellipse at 50% -20%,#343434 0%,transparent 48%),
+  radial-gradient(ellipse at 100% 55%,#191919 0%,transparent 38%),
+  #080808;
+ font-family:Inter,Arial,sans-serif;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+body:before,body:after{
+ content:"";
+ position:fixed;
+ pointer-events:none;
+ z-index:-1;
+ width:65vw;height:65vw;
+ border-radius:50%;
+ filter:blur(85px);
+ opacity:.13;
+ background:radial-gradient(circle,#bdbdbd 0%,#555 25%,transparent 68%);
+ animation:smoke 18s ease-in-out infinite alternate;
+}
+body:before{top:-30vw;left:-20vw}
+body:after{right:-30vw;bottom:-30vw;animation-delay:-8s}
+@keyframes smoke{
+ from{transform:translate3d(-3vw,0,0) scale(.8);opacity:.08}
+ to{transform:translate3d(8vw,8vw,0) scale(1.25);opacity:.19}
+}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-header{height:72px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#080808ed;backdrop-filter:blur(18px);z-index:10}
-.logo{font-size:19px;font-weight:900;letter-spacing:2px}.logo span{color:var(--purple)}
-.userbar{font-size:12px;color:#aaa}
-.layout{max-width:1450px;margin:auto;display:grid;grid-template-columns:225px 1fr}
-aside{border-right:1px solid var(--line);padding:25px 14px;min-height:calc(100vh - 72px)}
-.navtitle{font-size:10px;color:#666;letter-spacing:2px;margin:20px 12px 10px}
-.nav{display:block;width:100%;padding:13px;background:transparent;border:0;border-radius:9px;text-align:left;color:#999;font-size:12px;margin:3px 0;transition:.2s}
-.nav:hover,.nav.active{background:#1c1c1c;color:white}
-.nav.active{border-left:3px solid var(--purple)}
-main{padding:35px 5%;min-width:0}
-.page{display:none;animation:fade .25s}.page.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.hero{padding:40px;border:1px solid #292929;border-radius:19px;background:radial-gradient(ellipse at 90% 5%,#402b60 0%,transparent 45%),linear-gradient(130deg,#191919,#090909);margin-bottom:22px}
-.eyebrow{font-size:10px;letter-spacing:3px;color:var(--purple);font-weight:800}
-.hero h1{font-size:clamp(30px,5vw,55px);line-height:1.1;margin:15px 0;font-weight:900}
-.hero p{font-size:13px;color:#aaa;line-height:1.8}
-.card{background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:15px;margin:12px 0}
+::selection{background:#777;color:#fff}
+
+header{
+ height:72px;padding:0 5%;
+ display:flex;align-items:center;justify-content:space-between;
+ border-bottom:1px solid var(--line);
+ position:sticky;top:0;
+ background:rgba(8,8,8,.82);
+ backdrop-filter:blur(22px);
+ z-index:10;
+}
+.logo{font-size:18px;font-weight:900;letter-spacing:2.5px}
+.logo span{color:#888}
+.userbar{
+ font-size:11px;color:#aaa;letter-spacing:1px;
+ text-transform:uppercase;
+ background:#171717;border:1px solid #303030;
+ border-radius:30px;padding:9px 13px;
+}
+.layout{
+ max-width:1500px;margin:auto;
+ display:grid;grid-template-columns:235px minmax(0,1fr);
+}
+aside{
+ border-right:1px solid var(--line);
+ padding:28px 15px;
+ min-height:calc(100vh - 72px);
+ background:rgba(10,10,10,.35);
+}
+.navtitle{
+ font-size:9px;color:#666;letter-spacing:2.5px;
+ margin:22px 12px 11px;font-weight:800;
+}
+.nav{
+ display:block;width:100%;padding:13px 14px;
+ background:transparent;border:1px solid transparent;
+ border-radius:10px;text-align:left;color:#929292;
+ font-size:12px;margin:4px 0;
+ transition:.22s;
+}
+.nav:hover{background:#1b1b1b;color:#fff}
+.nav.active{
+ background:linear-gradient(110deg,#292929,#171717);
+ color:#fff;border-color:#3b3b3b;
+ box-shadow:inset 3px 0 #c7c7c7;
+}
+main{padding:38px 5%;min-width:0}
+.page{display:none;animation:fade .35s ease}
+.page.active{display:block}
+@keyframes fade{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.hero{
+ position:relative;isolation:isolate;overflow:hidden;
+ padding:clamp(27px,5vw,58px);
+ min-height:330px;
+ border:1px solid #383838;border-radius:19px;
+ background:
+  radial-gradient(ellipse at 85% 10%,rgba(180,180,180,.19),transparent 36%),
+  radial-gradient(ellipse at 70% 100%,rgba(100,100,100,.17),transparent 50%),
+  linear-gradient(125deg,#202020 0%,#101010 48%,#090909 100%);
+ margin-bottom:22px;
+ box-shadow:0 25px 80px #0008,inset 0 1px #ffffff12;
+}
+.hero:before{
+ content:"";position:absolute;z-index:-1;
+ width:330px;height:330px;right:2%;top:-40%;
+ border-radius:50%;
+ background:radial-gradient(circle,#aaa5 0%,#7772 25%,transparent 70%);
+ filter:blur(35px);
+ animation:heroSmoke 9s ease-in-out infinite alternate;
+}
+.hero:after{
+ content:"";position:absolute;z-index:-1;
+ width:260px;height:260px;right:20%;bottom:-55%;
+ background:radial-gradient(circle,#7776,transparent 70%);
+ filter:blur(35px);
+ animation:heroSmoke 12s ease-in-out infinite alternate-reverse;
+}
+@keyframes heroSmoke{
+ from{transform:translate(-15px,15px) scale(.8);opacity:.45}
+ to{transform:translate(20px,-15px) scale(1.2);opacity:1}
+}
+.eyebrow{
+ font-size:10px;letter-spacing:3px;color:#aaa;font-weight:800;
+}
+.hero h1{
+ font-size:clamp(34px,5vw,62px);
+ line-height:1.06;margin:19px 0;
+ font-weight:900;letter-spacing:-2.5px;
+}
+.hero p{font-size:13px;color:#aaa;line-height:1.9;max-width:510px}
+.hero .btn{margin-top:13px}
+
+.card{
+ background:linear-gradient(145deg,rgba(30,30,30,.9),rgba(15,15,15,.9));
+ border:1px solid var(--line);
+ padding:20px;border-radius:15px;margin:12px 0;
+ box-shadow:0 12px 35px #0003;
+ backdrop-filter:blur(12px);
+}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.stat{font-size:30px;font-weight:900;margin:10px 0}
+.stat{font-size:32px;font-weight:900;margin:10px 0;letter-spacing:-1px}
 .muted{color:var(--muted);font-size:12px;line-height:1.7}
-h1{font-size:32px;letter-spacing:-1px;margin:12px 0}
-h2{font-size:21px}.section{margin:30px 0 15px;font-size:20px}
-input,textarea,select{width:100%;background:#080808;color:white;border:1px solid #333;border-radius:9px;padding:13px;margin:7px 0 13px;outline:none}
-input:focus,textarea:focus,select:focus{border-color:var(--purple)}
-textarea{min-height:95px;resize:vertical}
-label{font-size:11px;color:#aaa}
-.btn{border:0;border-radius:9px;padding:13px 18px;background:white;color:black;font-weight:800;font-size:12px}
-.btn:hover{opacity:.8;transform:translateY(-1px)}
-.btn.purple{background:var(--purple);color:#10091c}
-.btn.dark{background:#242424;color:white;border:1px solid #333}
-.btn.red{background:#48232c;color:white}
-.btn:disabled{opacity:.5;cursor:not-allowed}
+h1{font-size:32px;letter-spacing:-1.5px;margin:12px 0 8px}
+h2{font-size:21px;letter-spacing:-.5px}
+.section{margin:32px 0 15px;font-size:20px}
+
+input,textarea,select{
+ width:100%;background:#0c0c0c;color:white;
+ border:1px solid #383838;border-radius:10px;
+ padding:14px;margin:7px 0 14px;outline:none;
+ transition:border .2s,background .2s;
+}
+input:focus,textarea:focus,select:focus{
+ border-color:#aaa;background:#111;
+ box-shadow:0 0 0 3px #ffffff0b;
+}
+textarea{min-height:100px;resize:vertical}
+label{font-size:11px;color:#aaa;letter-spacing:.3px}
+
+.btn{
+ border:1px solid #eee;border-radius:9px;
+ padding:13px 19px;background:#e5e5e5;color:#080808;
+ font-weight:800;font-size:11px;letter-spacing:.6px;
+ transition:.2s;
+}
+.btn:hover{background:#fff;transform:translateY(-2px);box-shadow:0 7px 22px #fff2}
+.btn.purple{background:#dedede;color:#080808;border-color:#dedede}
+.btn.dark{background:#202020;color:#eee;border-color:#414141}
+.btn.red{background:#3a2525;color:#eee;border-color:#604040}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .full{width:100%}
-.post{background:#111;border:1px solid #292929;padding:20px;border-radius:14px;margin:13px 0}
+
+.post{
+ background:linear-gradient(145deg,#191919,#101010);
+ border:1px solid #303030;padding:21px;
+ border-radius:14px;margin:13px 0;
+ transition:border .2s,transform .2s;
+}
+.post:hover{border-color:#555;transform:translateY(-2px)}
 .posttop{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.post h3{font-size:17px;margin:15px 0 8px}
-.post p{font-size:13px;color:#bbb;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
-.tag{font-size:10px;color:var(--purple);background:#2b2138;padding:6px 10px;border-radius:30px}
-.actions{display:flex;gap:8px;margin-top:14px}
-.small{padding:9px 12px;background:#202020;color:#ddd;border:1px solid #333;border-radius:8px;font-size:11px}
-.avatar{width:43px;height:43px;display:grid;place-items:center;background:linear-gradient(135deg,#8062bc,#29202f);border-radius:13px;font-weight:900;font-size:18px;flex-shrink:0}
+.post h3{font-size:17px;margin:16px 0 8px;letter-spacing:-.3px}
+.post p{font-size:13px;color:#bbb;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere}
+.tag{
+ font-size:9px;color:#ddd;background:#292929;
+ border:1px solid #3c3c3c;padding:6px 10px;
+ border-radius:30px;letter-spacing:.5px;
+}
+.actions{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}
+.small{
+ padding:9px 13px;background:#242424;color:#ddd;
+ border:1px solid #414141;border-radius:8px;font-size:11px;
+ transition:.2s;
+}
+.small:hover{background:#383838;border-color:#777}
+.avatar{
+ width:43px;height:43px;display:grid;place-items:center;
+ background:linear-gradient(145deg,#777,#252525);
+ border:1px solid #7775;border-radius:13px;
+ font-weight:900;font-size:18px;flex-shrink:0;color:#fff;
+}
 .person{display:flex;align-items:center;gap:12px}
 .personinfo{min-width:0}
 .personinfo b{font-size:13px}
 .personinfo p{margin:4px 0}
-.empty{text-align:center;padding:35px;color:#666;font-size:13px}
-.authwrap{max-width:460px;margin:50px auto}
-.authbox{background:#101010;border:1px solid #303030;padding:28px;border-radius:18px}
-.authbox h1{font-size:29px}
-.notice{padding:12px;background:#211d2b;border:1px solid #493763;border-radius:9px;color:#cbb8ee;font-size:11px;line-height:1.7;margin:13px 0}
-.status{font-size:12px;margin-top:12px;color:var(--green)}
-.rank{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #292929}
-.rank:last-child{border:0}
-.ranknum{color:var(--purple);font-weight:900;font-size:19px;width:35px}
-footer{text-align:center;color:#555;font-size:10px;padding:30px}
-.hidden{display:none!important}
-@media(max-width:760px){
-.layout{display:block}
-aside{min-height:auto;border:0;border-bottom:1px solid var(--line);display:flex;overflow-x:auto;padding:8px;gap:4px}
-.navtitle{display:none}.nav{white-space:nowrap;width:auto;padding:12px}
-main{padding:23px 14px}
-.hero{padding:24px}
-.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.empty{
+ text-align:center;padding:38px 15px;color:#777;
+ font-size:13px;border:1px dashed #333;border-radius:13px;
+ margin:12px 0;
 }
-@media(max-width:430px){.grid{grid-template-columns:1fr}.userbar{font-size:10px}}
+.authwrap{max-width:460px;margin:65px auto;padding:0 15px}
+.authbox{
+ position:relative;overflow:hidden;
+ background:linear-gradient(145deg,#1b1b1b,#0c0c0c);
+ border:1px solid #383838;padding:30px;
+ border-radius:18px;box-shadow:0 30px 90px #000b;
+}
+.authbox:before{
+ content:"";position:absolute;pointer-events:none;
+ width:220px;height:220px;right:-100px;top:-130px;
+ background:radial-gradient(circle,#aaa4,transparent 70%);
+ filter:blur(20px);
+}
+.authbox h1{font-size:29px}
+.notice{
+ padding:13px;background:#1c1c1c;
+ border:1px solid #393939;border-radius:9px;
+ color:#aaa;font-size:11px;line-height:1.7;margin:14px 0;
+}
+.status{font-size:12px;margin-top:12px;color:var(--green);line-height:1.6}
+.rank{
+ display:flex;align-items:center;gap:12px;
+ padding:14px 0;border-bottom:1px solid #292929;
+}
+.rank:last-child{border:0}
+.ranknum{color:#ccc;font-weight:900;font-size:19px;width:35px}
+hr{border:0;border-top:1px solid #333;margin:23px 0}
+footer{text-align:center;color:#555;font-size:10px;padding:35px 10px;letter-spacing:1px}
+.hidden{display:none!important}
+
+@media(max-width:760px){
+ header{height:62px;padding:0 16px}
+ .logo{font-size:15px;letter-spacing:1.5px}
+ .layout{display:block}
+ aside{
+  min-height:auto;border:0;border-bottom:1px solid var(--line);
+  display:flex;overflow-x:auto;padding:9px 8px;gap:5px;
+  background:#0b0b0bf2;position:sticky;top:62px;z-index:9;
+  scrollbar-width:none;
+ }
+ aside::-webkit-scrollbar{display:none}
+ .navtitle{display:none}
+ .nav{white-space:nowrap;width:auto;padding:11px 13px;margin:0;font-size:11px}
+ main{padding:23px 14px}
+ .hero{padding:25px;min-height:300px}
+ .hero h1{letter-spacing:-1.7px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .card{padding:16px}
+}
+@media(max-width:430px){
+ .grid{grid-template-columns:1fr}
+ .userbar{font-size:9px;padding:8px}
+ .authbox{padding:22px}
+ h1{font-size:28px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
+}
 </style>
 </head>
 <body>
@@ -92,7 +300,7 @@ main{padding:23px 14px}
  <div class="authbox">
   <div class="eyebrow">YOUR CLASS. YOUR UNIVERSE.</div>
   <h1>Добро пожаловать.</h1>
-  <p class="muted">Создай аккаунт или войди в свою вселенную.</p>
+  <p class="muted">Твоё место. Твои люди. Твои воспоминания.</p>
   <div class="notice">Используй свою почту и придумай надёжный пароль. Не публикуй личные данные.</div>
   <label>Твоё имя</label>
   <input id="regName" maxlength="30" placeholder="Например, Ильнур">
@@ -123,8 +331,8 @@ main{padding:23px 14px}
 <section class="page active" id="home">
  <div class="hero">
   <div class="eyebrow">CLASS UNIVERSE / 2026</div>
-  <h1>ТВОЯ КОМПАНИЯ.<br>ТВОЯ ИСТОРИЯ.</h1>
-  <p>Добро пожаловать в цифровую вселенную класса.<br>Общайся, публикуй, знакомься и создавай воспоминания.</p>
+  <h1>ЭТО БОЛЬШЕ,<br>ЧЕМ ПРОСТО КЛАСС.</h1>
+  <p>Место, где остаются моменты, люди и истории.<br>Создавай воспоминания вместе со своим классом.</p>
   <button class="btn purple" onclick="go('feed')">ОТКРЫТЬ ЛЕНТУ →</button>
  </div>
  <div class="grid">
@@ -190,7 +398,7 @@ main{padding:23px 14px}
   <button class="btn dark" onclick="logout()">ВЫЙТИ ИЗ АККАУНТА</button>
  </div>
 </section>
-<footer>CLASS UNIVERSE © 2026 · YOUR CLASS DIGITAL WORLD</footer>
+<footer>CLASS UNIVERSE © 2026 · ONE CLASS. ONE STORY.</footer>
 </main>
 </div>
 
@@ -198,60 +406,109 @@ main{padding:23px 14px}
 const SUPABASE_URL="https://iluagtxeqfzzobrlpblq.supabase.co";
 const SUPABASE_KEY="sb_publishable_IfQ0hxAPFjtJZ1d6RZhxbg_9VCgSejK";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
 let user=null,profile=null,profiles=[],posts=[],likes=[],messages=[];
 const $=id=>document.getElementById(id);
-function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function safe(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
 function status(t){$("authStatus").textContent=t}
+
 function go(id){
  document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
  document.querySelectorAll(".nav[data-page]").forEach(x=>x.classList.toggle("active",x.dataset.page===id));
- $(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"});
+ $(id).classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 document.querySelectorAll(".nav[data-page]").forEach(b=>b.onclick=()=>go(b.dataset.page));
+
 function showApp(on){
  $("authScreen").classList.toggle("hidden",on);
  $("app").classList.toggle("hidden",!on);
  $("userbar").textContent=on?(profile?.display_name||"Участник"):"НЕ АВТОРИЗОВАН";
 }
+
 async function register(){
- const name=$("regName").value.trim(),email=$("email").value.trim(),password=$("password").value;
+ const name=$("regName").value.trim();
+ const email=$("email").value.trim();
+ const password=$("password").value;
+
  if(name.length<2)return status("Введи имя (минимум 2 символа).");
  if(!email||password.length<8)return status("Проверь почту и пароль (минимум 8 символов).");
+
  $("registerBtn").disabled=true;
- const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:name}}});
+ const {data,error}=await db.auth.signUp({
+  email,password,options:{data:{display_name:name}}
+ });
  $("registerBtn").disabled=false;
+
  if(error)return status(error.message);
- if(data.session){user=data.user;await loadAll();showApp(true);return}
+ if(data.session){
+  user=data.user;
+  await loadAll();
+  showApp(true);
+  return;
+ }
  status("Аккаунт создан! Проверь почту и подтверди регистрацию. Затем войди.");
 }
+
 async function login(){
- const email=$("email").value.trim(),password=$("password").value;
+ const email=$("email").value.trim();
+ const password=$("password").value;
  if(!email||!password)return status("Введи почту и пароль.");
+
  const {data,error}=await db.auth.signInWithPassword({email,password});
  if(error)return status(error.message);
- user=data.user;await loadAll();showApp(true);
+
+ user=data.user;
+ await loadAll();
+ showApp(true);
 }
+
 async function logout(){
- await db.auth.signOut();user=null;profile=null;showApp(false);
+ await db.auth.signOut();
+ user=null;profile=null;
+ showApp(false);
 }
+
 async function loadAll(){
  if(!user)return;
+
  const [pr,po,li,me]=await Promise.all([
   db.from("class_profiles").select("*").order("created_at",{ascending:true}),
   db.from("class_posts").select("*").order("created_at",{ascending:false}).limit(100),
   db.from("class_likes").select("*"),
   db.from("messages").select("*").order("created_at",{ascending:false}).limit(100)
  ]);
- if(pr.error||po.error||li.error){console.error(pr.error,po.error,li.error);return alert("Ошибка загрузки. Проверь таблицы и политики Supabase.");}
- profiles=pr.data||[];posts=po.data||[];likes=li.data||[];messages=me.error?[]:(me.data||[]);
+
+ if(pr.error||po.error||li.error){
+  console.error(pr.error,po.error,li.error);
+  return alert("Ошибка загрузки. Проверь таблицы и политики Supabase.");
+ }
+
+ profiles=pr.data||[];
+ posts=po.data||[];
+ likes=li.data||[];
+ messages=me.error?[]:(me.data||[]);
+
  profile=profiles.find(p=>p.id===user.id);
+
  if(!profile){
   const name=user.user_metadata?.display_name||"Участник";
-  const result=await db.from("class_profiles").insert({id:user.id,display_name:name}).select().single();
-  if(!result.error){profile=result.data;profiles.push(profile)}
+  const result=await db.from("class_profiles")
+   .insert({id:user.id,display_name:name}).select().single();
+
+  if(!result.error){
+   profile=result.data;
+   profiles.push(profile);
+  }
  }
  render();
 }
+
 function render(){
  $("userbar").textContent=profile?.display_name||"Участник";
  $("peopleCount").textContent=profiles.length;
@@ -262,89 +519,176 @@ function render(){
  $("editName").value=profile?.display_name||"";
  $("editBio").value=profile?.bio||"";
  $("accountEmail").textContent=user?.email||"";
- renderPeople();renderFeed();renderChat();renderRating();
- $("homeFeed").innerHTML=posts.slice(0,3).map(postCard).join("")||'<div class="empty">Пока нет публикаций.</div>';
+
+ renderPeople();
+ renderFeed();
+ renderChat();
+ renderRating();
+
+ $("homeFeed").innerHTML=posts.slice(0,3).map(postCard).join("")||
+  '<div class="empty">Пока нет публикаций.</div>';
 }
+
 function renderPeople(){
  const q=($("peopleSearch").value||"").toLowerCase();
  const found=profiles.filter(p=>(p.display_name||"").toLowerCase().includes(q));
+
  $("peopleList").innerHTML=found.map(p=>`
- <div class="card"><div class="person"><div class="avatar">${safe((p.display_name||"?")[0].toUpperCase())}</div><div class="personinfo"><b>${safe(p.display_name)}</b><p class="muted">${safe(p.bio||"Участник нашей вселенной")}</p></div></div></div>`).join("")||'<div class="empty">Участники пока не найдены.</div>';
+  <div class="card">
+   <div class="person">
+    <div class="avatar">${safe((p.display_name||"?")[0].toUpperCase())}</div>
+    <div class="personinfo">
+     <b>${safe(p.display_name)}</b>
+     <p class="muted">${safe(p.bio||"Участник нашей вселенной")}</p>
+    </div>
+   </div>
+  </div>
+ `).join("")||'<div class="empty">Участники пока не найдены.</div>';
 }
+
 function postCard(p){
  const author=profiles.find(x=>x.id===p.user_id);
  const count=likes.filter(l=>l.post_id===p.id).length;
  const liked=likes.some(l=>l.post_id===p.id&&l.user_id===user.id);
+
  return `<article class="post">
- <div class="posttop"><span class="tag">${safe(p.category)}</span><span class="muted">${safe(author?.display_name||"Участник")}</span></div>
- <h3>${safe(p.title)}</h3><p>${safe(p.content)}</p>
- <div class="actions"><button class="small" onclick="toggleLike('${p.id}')">${liked?"♥":"♡"} ${count}</button>
- ${p.user_id===user.id?`<button class="small" onclick="deletePost('${p.id}')">Удалить</button>`:""}</div>
+  <div class="posttop">
+   <span class="tag">${safe(p.category)}</span>
+   <span class="muted">${safe(author?.display_name||"Участник")}</span>
+  </div>
+  <h3>${safe(p.title)}</h3>
+  <p>${safe(p.content)}</p>
+  <div class="actions">
+   <button class="small" onclick="toggleLike('${p.id}')">${liked?"♥":"♡"} ${count}</button>
+   ${p.user_id===user.id?`<button class="small" onclick="deletePost('${p.id}')">Удалить</button>`:""}
+  </div>
  </article>`;
 }
+
 function renderFeed(){
- $("feedList").innerHTML=posts.map(postCard).join("")||'<div class="empty">Будь первым, кто опубликует запись!</div>';
+ $("feedList").innerHTML=posts.map(postCard).join("")||
+  '<div class="empty">Будь первым, кто опубликует запись!</div>';
 }
+
 async function createPost(){
- const title=$("postTitle").value.trim(),content=$("postContent").value.trim();
+ const title=$("postTitle").value.trim();
+ const content=$("postContent").value.trim();
+
  if(!title||!content)return alert("Заполни заголовок и текст.");
+
  const {error}=await db.from("class_posts").insert({
   user_id:user.id,title,content,category:$("postCategory").value
  });
+
  if(error)return alert(error.message);
- $("postTitle").value="";$("postContent").value="";
+
+ $("postTitle").value="";
+ $("postContent").value="";
  await loadAll();
 }
+
 async function toggleLike(id){
  const existing=likes.find(l=>l.post_id===id&&l.user_id===user.id);
+
  const result=existing
- ?await db.from("class_likes").delete().eq("post_id",id).eq("user_id",user.id)
- :await db.from("class_likes").insert({post_id:id,user_id:user.id});
+  ?await db.from("class_likes").delete().eq("post_id",id).eq("user_id",user.id)
+  :await db.from("class_likes").insert({post_id:id,user_id:user.id});
+
  if(result.error)return alert(result.error.message);
  await loadAll();
 }
+
 async function deletePost(id){
  if(!confirm("Удалить свою публикацию?"))return;
- const {error}=await db.from("class_posts").delete().eq("id",id).eq("user_id",user.id);
+
+ const {error}=await db.from("class_posts").delete()
+  .eq("id",id).eq("user_id",user.id);
+
  if(error)return alert(error.message);
  await loadAll();
 }
+
 async function sendMessage(){
  const content=$("chatText").value.trim();
  if(!content)return;
- const {error}=await db.from("messages").insert({author:profile?.display_name||"Участник",content});
+
+ const {error}=await db.from("messages").insert({
+  author:profile?.display_name||"Участник",
+  content
+ });
+
  if(error)return alert(error.message);
- $("chatText").value="";await loadAll();
+
+ $("chatText").value="";
+ await loadAll();
 }
+
 function renderChat(){
  $("chatList").innerHTML=messages.map(m=>`
- <div class="post"><div class="posttop"><b>${safe(m.author)}</b><span class="muted">${m.created_at?new Date(m.created_at).toLocaleString("ru-RU"):""}</span></div><p>${safe(m.content)}</p></div>`).join("")||'<div class="empty">Чат пока пуст. Начни общение!</div>';
+  <div class="post">
+   <div class="posttop">
+    <b>${safe(m.author)}</b>
+    <span class="muted">${m.created_at?new Date(m.created_at).toLocaleString("ru-RU"):""}</span>
+   </div>
+   <p>${safe(m.content)}</p>
+  </div>
+ `).join("")||'<div class="empty">Чат пока пуст. Начни общение!</div>';
 }
+
 function renderRating(){
  const counts=profiles.map(p=>({
-  p,count:posts.filter(x=>x.user_id===p.id).length+
-  likes.filter(x=>posts.some(post=>post.id===x.post_id&&post.user_id===p.id)).length
+  p,
+  count:posts.filter(x=>x.user_id===p.id).length+
+   likes.filter(x=>posts.some(post=>post.id===x.post_id&&post.user_id===p.id)).length
  })).sort((a,b)=>b.count-a.count);
+
  $("ratingList").innerHTML=counts.map((x,i)=>`
- <div class="rank"><div class="ranknum">#${i+1}</div><div class="person" style="flex:1"><div class="avatar">${safe((x.p.display_name||"?")[0])}</div><b>${safe(x.p.display_name)}</b></div><span class="muted">${x.count} XP</span></div>`).join("")||'<div class="empty">Пока нет участников.</div>';
+  <div class="rank">
+   <div class="ranknum">#${i+1}</div>
+   <div class="person" style="flex:1">
+    <div class="avatar">${safe((x.p.display_name||"?")[0])}</div>
+    <b>${safe(x.p.display_name)}</b>
+   </div>
+   <span class="muted">${x.count} XP</span>
+  </div>
+ `).join("")||'<div class="empty">Пока нет участников.</div>';
 }
+
 async function updateProfile(){
- const display_name=$("editName").value.trim(),bio=$("editBio").value.trim();
+ const display_name=$("editName").value.trim();
+ const bio=$("editBio").value.trim();
+
  if(display_name.length<2)return alert("Имя должно содержать минимум 2 символа.");
- const {error}=await db.from("class_profiles").update({display_name,bio}).eq("id",user.id);
+
+ const {error}=await db.from("class_profiles")
+  .update({display_name,bio}).eq("id",user.id);
+
  if(error)return alert(error.message);
- await loadAll();alert("Профиль обновлён!");
+
+ await loadAll();
+ alert("Профиль обновлён!");
 }
+
 db.auth.onAuthStateChange((_event,session)=>{
  user=session?.user||null;
- if(user){showApp(true);setTimeout(()=>loadAll(),0)}
- else{showApp(false)}
+ if(user){
+  showApp(true);
+  setTimeout(()=>loadAll(),0);
+ }else{
+  showApp(false);
+ }
 });
+
 (async()=>{
  const {data}=await db.auth.getSession();
  user=data.session?.user||null;
- if(user){await loadAll();showApp(true)}
- else showApp(false);
+
+ if(user){
+  await loadAll();
+  showApp(true);
+ }else{
+  showApp(false);
+ }
 })();
 </script>
 </body>
