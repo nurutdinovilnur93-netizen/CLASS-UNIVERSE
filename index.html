@@ -6,374 +6,346 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080808">
 <title>CLASS UNIVERSE</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-:root{--bg:#080808;--panel:#111;--line:#292929;--white:#fff;--muted:#888;--accent:#a78bfa}
+:root{--bg:#070707;--panel:#101010;--panel2:#171717;--line:#252525;--text:#fff;--muted:#888;--purple:#a78bfa;--green:#76e0a5}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:white;font-family:Inter,Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-header{height:68px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#080808ed;backdrop-filter:blur(15px);z-index:10}
-.logo{font-weight:900;letter-spacing:2px;font-size:18px}.logo span{color:var(--accent)}
-.user-small{font-size:12px;color:#aaa}
-.layout{display:grid;grid-template-columns:225px 1fr;max-width:1450px;margin:auto}
-aside{padding:25px 15px;border-right:1px solid var(--line);min-height:calc(100vh - 68px)}
-.nav-title{font-size:10px;color:#666;letter-spacing:2px;margin:20px 12px 10px}
-.nav{width:100%;display:flex;gap:12px;padding:13px;background:none;color:#999;border:0;border-radius:9px;text-align:left;margin:3px 0;font-size:12px}
-.nav:hover,.nav.active{background:#202020;color:white}
-.nav.active{border-left:3px solid var(--accent)}
-main{padding:32px 5%;min-width:0}
-.page{display:none;animation:appear .25s}.page.active{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.hero{padding:35px;border:1px solid #292929;border-radius:18px;background:radial-gradient(ellipse at 90% 10%,#39264e,transparent 45%),linear-gradient(130deg,#171717,#090909);margin-bottom:23px}
-.hero h1{font-size:clamp(28px,5vw,49px);margin:12px 0;font-weight:900}
-.hero p{color:#aaa;line-height:1.7;font-size:13px}
-.eyebrow{color:var(--accent);font-size:10px;letter-spacing:3px;font-weight:800}
-.btn{background:white;color:black;border:0;border-radius:9px;padding:12px 17px;font-size:12px;font-weight:800}
-.btn:hover{opacity:.8}.btn.dark{background:#252525;color:white;border:1px solid #333}.btn.purple{background:var(--accent);color:#100b1b}.btn.danger{background:#54202b;color:white}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:18px 0}
-.card{background:var(--panel);border:1px solid var(--line);padding:19px;border-radius:14px;min-width:0}
-.stat{font-size:29px;font-weight:900;margin:8px 0}
-.muted{color:var(--muted);font-size:12px}
-.section-title{font-size:21px;font-weight:800;margin:28px 0 15px}
-input,textarea,select{width:100%;background:#090909;border:1px solid #333;border-radius:9px;color:white;padding:13px;outline:none;margin:6px 0 12px}
-input:focus,textarea:focus,select:focus{border-color:var(--accent)}
-textarea{resize:vertical;min-height:100px}
+header{height:72px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#080808ed;backdrop-filter:blur(18px);z-index:10}
+.logo{font-size:19px;font-weight:900;letter-spacing:2px}.logo span{color:var(--purple)}
+.userbar{font-size:12px;color:#aaa}
+.layout{max-width:1450px;margin:auto;display:grid;grid-template-columns:225px 1fr}
+aside{border-right:1px solid var(--line);padding:25px 14px;min-height:calc(100vh - 72px)}
+.navtitle{font-size:10px;color:#666;letter-spacing:2px;margin:20px 12px 10px}
+.nav{display:block;width:100%;padding:13px;background:transparent;border:0;border-radius:9px;text-align:left;color:#999;font-size:12px;margin:3px 0;transition:.2s}
+.nav:hover,.nav.active{background:#1c1c1c;color:white}
+.nav.active{border-left:3px solid var(--purple)}
+main{padding:35px 5%;min-width:0}
+.page{display:none;animation:fade .25s}.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{padding:40px;border:1px solid #292929;border-radius:19px;background:radial-gradient(ellipse at 90% 5%,#402b60 0%,transparent 45%),linear-gradient(130deg,#191919,#090909);margin-bottom:22px}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--purple);font-weight:800}
+.hero h1{font-size:clamp(30px,5vw,55px);line-height:1.1;margin:15px 0;font-weight:900}
+.hero p{font-size:13px;color:#aaa;line-height:1.8}
+.card{background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:15px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.stat{font-size:30px;font-weight:900;margin:10px 0}
+.muted{color:var(--muted);font-size:12px;line-height:1.7}
+h1{font-size:32px;letter-spacing:-1px;margin:12px 0}
+h2{font-size:21px}.section{margin:30px 0 15px;font-size:20px}
+input,textarea,select{width:100%;background:#080808;color:white;border:1px solid #333;border-radius:9px;padding:13px;margin:7px 0 13px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--purple)}
+textarea{min-height:95px;resize:vertical}
 label{font-size:11px;color:#aaa}
-.post{background:#111;border:1px solid #292929;border-radius:13px;padding:18px;margin:12px 0}
-.post-head{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.post h3{margin:14px 0 8px;font-size:17px}
-.post p{color:#bbb;line-height:1.7;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
-.post-actions{display:flex;gap:9px;margin-top:15px;flex-wrap:wrap}
-.small-btn{background:#202020;color:#ddd;border:1px solid #333;padding:9px 12px;border-radius:8px;font-size:11px}
-.small-btn:hover{border-color:var(--accent)}
-.tag{font-size:10px;color:var(--accent);background:#282033;padding:6px 9px;border-radius:20px}
-.profile{display:flex;align-items:center;gap:13px}
-.avatar{width:45px;height:45px;display:grid;place-items:center;background:linear-gradient(135deg,#6d4ba0,#27202f);border-radius:13px;font-weight:900;flex-shrink:0}
-.rank{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #292929}
-.rank-number{font-size:20px;font-weight:900;color:var(--accent);width:38px}
-.member{display:flex;align-items:center;gap:10px;flex:1}
-.member .avatar{width:37px;height:37px}
-.empty{text-align:center;padding:30px;color:#666;font-size:13px}
-.quiz-option{width:100%;text-align:left;background:#191919;color:white;border:1px solid #333;border-radius:9px;padding:14px;margin:6px 0}
-.quiz-option:hover{border-color:var(--accent)}
-hr{border:0;border-top:1px solid #292929;margin:20px 0}
+.btn{border:0;border-radius:9px;padding:13px 18px;background:white;color:black;font-weight:800;font-size:12px}
+.btn:hover{opacity:.8;transform:translateY(-1px)}
+.btn.purple{background:var(--purple);color:#10091c}
+.btn.dark{background:#242424;color:white;border:1px solid #333}
+.btn.red{background:#48232c;color:white}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.full{width:100%}
+.post{background:#111;border:1px solid #292929;padding:20px;border-radius:14px;margin:13px 0}
+.posttop{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.post h3{font-size:17px;margin:15px 0 8px}
+.post p{font-size:13px;color:#bbb;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.tag{font-size:10px;color:var(--purple);background:#2b2138;padding:6px 10px;border-radius:30px}
+.actions{display:flex;gap:8px;margin-top:14px}
+.small{padding:9px 12px;background:#202020;color:#ddd;border:1px solid #333;border-radius:8px;font-size:11px}
+.avatar{width:43px;height:43px;display:grid;place-items:center;background:linear-gradient(135deg,#8062bc,#29202f);border-radius:13px;font-weight:900;font-size:18px;flex-shrink:0}
+.person{display:flex;align-items:center;gap:12px}
+.personinfo{min-width:0}
+.personinfo b{font-size:13px}
+.personinfo p{margin:4px 0}
+.empty{text-align:center;padding:35px;color:#666;font-size:13px}
+.authwrap{max-width:460px;margin:50px auto}
+.authbox{background:#101010;border:1px solid #303030;padding:28px;border-radius:18px}
+.authbox h1{font-size:29px}
+.notice{padding:12px;background:#211d2b;border:1px solid #493763;border-radius:9px;color:#cbb8ee;font-size:11px;line-height:1.7;margin:13px 0}
+.status{font-size:12px;margin-top:12px;color:var(--green)}
+.rank{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #292929}
+.rank:last-child{border:0}
+.ranknum{color:var(--purple);font-weight:900;font-size:19px;width:35px}
 footer{text-align:center;color:#555;font-size:10px;padding:30px}
-.modal{position:fixed;inset:0;background:#000c;display:none;place-items:center;padding:20px;z-index:30}
-.modal.show{display:grid}
-.modal-box{background:#151515;border:1px solid #444;border-radius:16px;padding:25px;width:min(400px,100%)}
+.hidden{display:none!important}
 @media(max-width:760px){
-.layout{display:block}aside{min-height:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px;display:flex;overflow-x:auto;gap:4px}
-.nav-title{display:none}.nav{width:auto;white-space:nowrap;padding:11px;font-size:11px}
-main{padding:22px 15px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.hero{padding:23px}
+.layout{display:block}
+aside{min-height:auto;border:0;border-bottom:1px solid var(--line);display:flex;overflow-x:auto;padding:8px;gap:4px}
+.navtitle{display:none}.nav{white-space:nowrap;width:auto;padding:12px}
+main{padding:23px 14px}
+.hero{padding:24px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:430px){.grid{grid-template-columns:1fr}.user-small{display:none}}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.userbar{font-size:10px}}
 </style>
 </head>
 <body>
 
 <header>
  <div class="logo">CLASS <span>UNIVERSE</span></div>
- <div class="user-small" id="headerUser">ГОСТЬ</div>
+ <div class="userbar" id="userbar">НЕ АВТОРИЗОВАН</div>
 </header>
 
-<div class="layout">
+<div id="authScreen" class="authwrap">
+ <div class="authbox">
+  <div class="eyebrow">YOUR CLASS. YOUR UNIVERSE.</div>
+  <h1>Добро пожаловать.</h1>
+  <p class="muted">Создай аккаунт или войди в свою вселенную.</p>
+  <div class="notice">Используй свою почту и придумай надёжный пароль. Не публикуй личные данные.</div>
+  <label>Твоё имя</label>
+  <input id="regName" maxlength="30" placeholder="Например, Ильнур">
+  <label>Электронная почта</label>
+  <input id="email" type="email" placeholder="example@gmail.com" autocomplete="email">
+  <label>Пароль (минимум 8 символов)</label>
+  <input id="password" type="password" placeholder="••••••••" autocomplete="current-password">
+  <button class="btn purple full" id="registerBtn" onclick="register()">СОЗДАТЬ АККАУНТ</button>
+  <button class="btn dark full" style="margin-top:9px" id="loginBtn" onclick="login()">ВОЙТИ В АККАУНТ</button>
+  <div id="authStatus" class="status"></div>
+ </div>
+</div>
+
+<div id="app" class="layout hidden">
 <aside>
- <div>
- <div class="nav-title">ОСНОВНОЕ</div>
+ <div class="navtitle">ГЛАВНОЕ</div>
  <button class="nav active" data-page="home">⌂ Главная</button>
  <button class="nav" data-page="people">♙ Ученики</button>
+ <button class="nav" data-page="feed">▣ Публикации</button>
+ <button class="nav" data-page="chat">✉ Общий чат</button>
  <button class="nav" data-page="rating">♛ Рейтинг</button>
- <div class="nav-title">СООБЩЕСТВО</div>
- <button class="nav" data-page="memes">▣ Мемы</button>
- <button class="nav" data-page="messages">✉ Послания</button>
- <button class="nav" data-page="history">◷ История класса</button>
- <div class="nav-title">РАЗВЛЕЧЕНИЯ</div>
- <button class="nav" data-page="games">🎮 Мини-игры</button>
- <button class="nav" data-page="secret">🔒 Секретная комната</button>
- <div class="nav-title">АККАУНТ</div>
- <button class="nav" data-page="account">⚙ Мой профиль</button>
- </div>
+ <div class="navtitle">АККАУНТ</div>
+ <button class="nav" data-page="profile">⚙ Мой профиль</button>
+ <button class="nav" onclick="logout()">↪ Выйти</button>
 </aside>
 
 <main>
 <section class="page active" id="home">
  <div class="hero">
-  <div class="eyebrow">WELCOME TO YOUR UNIVERSE</div>
-  <h1>НАША ИСТОРИЯ.<br>НАШИ ПРАВИЛА.</h1>
-  <p>Добро пожаловать в цифровую вселенную нашего класса.<br>Здесь живут воспоминания, дружба и легенды.</p>
-  <button class="btn purple" onclick="go('people')">ОТКРЫТЬ ВСЕЛЕННУЮ →</button>
+  <div class="eyebrow">CLASS UNIVERSE / 2026</div>
+  <h1>ТВОЯ КОМПАНИЯ.<br>ТВОЯ ИСТОРИЯ.</h1>
+  <p>Добро пожаловать в цифровую вселенную класса.<br>Общайся, публикуй, знакомься и создавай воспоминания.</p>
+  <button class="btn purple" onclick="go('feed')">ОТКРЫТЬ ЛЕНТУ →</button>
  </div>
  <div class="grid">
-  <div class="card"><div class="muted">УЧАСТНИКИ</div><div class="stat" id="statPeople">0</div><div class="muted">В нашей вселенной</div></div>
-  <div class="card"><div class="muted">ПУБЛИКАЦИИ</div><div class="stat" id="statPosts">0</div><div class="muted">Мемы и записи</div></div>
-  <div class="card"><div class="muted">ПОСЛАНИЯ</div><div class="stat" id="statMessages">0</div><div class="muted">Сообщения класса</div></div>
+  <div class="card"><div class="muted">УЧАСТНИКИ</div><div class="stat" id="peopleCount">0</div></div>
+  <div class="card"><div class="muted">ПУБЛИКАЦИИ</div><div class="stat" id="postCount">0</div></div>
+  <div class="card"><div class="muted">СООБЩЕНИЯ</div><div class="stat" id="messageCount">0</div></div>
  </div>
- <h2 class="section-title">Последние события</h2>
- <div id="recentPosts"></div>
- <div class="card">
-  <div class="eyebrow">CLASS UNIVERSE</div>
-  <h3>Это только начало.</h3>
-  <p class="muted">Создавайте воспоминания, публикуйте мемы и участвуйте в жизни класса.</p>
- </div>
+ <h2 class="section">Последние публикации</h2>
+ <div id="homeFeed"></div>
 </section>
 
 <section class="page" id="people">
- <div class="eyebrow">COMMUNITY</div><h1>Ученики</h1>
- <p class="muted">Знакомься с участниками нашей вселенной.</p>
+ <div class="eyebrow">OUR COMMUNITY</div><h1>Ученики</h1>
+ <p class="muted">Здесь автоматически появляются все зарегистрированные участники.</p>
+ <input id="peopleSearch" placeholder="Поиск ученика..." oninput="renderPeople()">
+ <div id="peopleList"></div>
+</section>
+
+<section class="page" id="feed">
+ <div class="eyebrow">COMMUNITY FEED</div><h1>Публикации</h1>
  <div class="card">
-  <h3>Добавить участника</h3>
-  <input id="personName" maxlength="30" placeholder="Имя ученика">
-  <input id="personFact" maxlength="100" placeholder="Интересный факт о нём">
-  <button class="btn purple" onclick="addPerson()">Добавить</button>
+  <h3>Создать публикацию</h3>
+  <input id="postTitle" maxlength="70" placeholder="Заголовок">
+  <select id="postCategory">
+   <option>Мем</option><option>Смешной случай</option><option>Школьная жизнь</option><option>Воспоминание</option><option>Другое</option>
+  </select>
+  <textarea id="postContent" maxlength="1200" placeholder="Что хочешь рассказать?"></textarea>
+  <button class="btn purple" onclick="createPost()">ОПУБЛИКОВАТЬ</button>
  </div>
- <div class="grid" id="peopleList"></div>
+ <div id="feedList"></div>
+</section>
+
+<section class="page" id="chat">
+ <div class="eyebrow">CLASS CHAT</div><h1>Общий чат</h1>
+ <div class="card">
+  <textarea id="chatText" maxlength="1000" placeholder="Напиши сообщение одноклассникам..."></textarea>
+  <button class="btn purple" onclick="sendMessage()">ОТПРАВИТЬ</button>
+ </div>
+ <div id="chatList"></div>
 </section>
 
 <section class="page" id="rating">
  <div class="eyebrow">LEADERBOARD</div><h1>Рейтинг класса</h1>
- <p class="muted">Участники с наибольшей активностью.</p>
+ <p class="muted">Рейтинг строится по количеству публикаций и лайков.</p>
  <div class="card" id="ratingList"></div>
- <h2 class="section-title">Номинации</h2>
- <div class="grid">
-  <div class="card"><h3>🏆 Легенда класса</h3><p class="muted">Выбирается голосованием.</p></div>
-  <div class="card"><h3>😂 Главный мемолог</h3><p class="muted">Автор лучших мемов.</p></div>
-  <div class="card"><h3>⭐ Активист</h3><p class="muted">Самый активный участник.</p></div>
- </div>
 </section>
 
-<section class="page" id="memes">
- <div class="eyebrow">MEME CENTER</div><h1>Мемы класса</h1>
- <div class="card">
-  <h3>Опубликовать мем или запись</h3>
-  <label>Заголовок</label><input id="postTitle" maxlength="70" placeholder="Название публикации">
-  <label>Категория</label>
-  <select id="postCategory"><option>Мем</option><option>Смешной случай</option><option>Школьная жизнь</option><option>Другое</option></select>
-  <label>Текст или ссылка на картинку</label>
-  <textarea id="postText" maxlength="1200" placeholder="Расскажи, что произошло..."></textarea>
-  <input id="postImage" placeholder="Ссылка на изображение (необязательно)">
-  <button class="btn purple" onclick="addPost()">Опубликовать</button>
- </div>
- <div id="postsList"></div>
-</section>
-
-<section class="page" id="messages">
- <div class="eyebrow">MESSAGE CENTER</div><h1>Послания</h1>
- <p class="muted">Оставь доброе сообщение для одноклассников.</p>
- <div class="card">
-  <label>Текст послания</label>
-  <textarea id="messageText" maxlength="500" placeholder="Напиши что-нибудь хорошее..."></textarea>
-  <label><input type="checkbox" id="anonymous" style="width:auto"> Отправить анонимно</label>
-  <button class="btn purple" onclick="addMessage()">Отправить</button>
- </div>
- <div id="messagesList"></div>
-</section>
-
-<section class="page" id="history">
- <div class="eyebrow">OUR MEMORIES</div><h1>История класса</h1>
- <p class="muted">Моменты, которые хочется сохранить навсегда.</p>
- <div class="card">
-  <h3>Добавить воспоминание</h3>
-  <input id="memoryTitle" maxlength="70" placeholder="Название события">
-  <input id="memoryDate" type="date">
-  <textarea id="memoryText" maxlength="1000" placeholder="Что произошло?"></textarea>
-  <button class="btn purple" onclick="addMemory()">Сохранить</button>
- </div>
- <div id="memoryList"></div>
-</section>
-
-<section class="page" id="games">
- <div class="eyebrow">ENTERTAINMENT</div><h1>Мини-игры</h1>
- <div class="card">
-  <h3>🧠 Викторина о школе</h3>
-  <div id="quiz">
-   <p class="muted">Проверь свою внимательность!</p>
-   <button class="btn purple" onclick="startQuiz()">НАЧАТЬ ИГРУ</button>
-  </div>
- </div>
- <div class="card" style="margin-top:15px">
-  <h3>🎲 Случайное задание</h3>
-  <p id="taskText" class="muted">Нажми кнопку, чтобы получить задание.</p>
-  <button class="btn dark" onclick="randomTask()">ПОЛУЧИТЬ ЗАДАНИЕ</button>
- </div>
- <div class="card" style="margin-top:15px">
-  <h3>🎡 Случайный участник</h3>
-  <p id="randomPerson" class="muted">Кто сегодня станет легендой?</p>
-  <button class="btn dark" onclick="pickPerson()">ВЫБРАТЬ</button>
- </div>
-</section>
-
-<section class="page" id="secret">
- <div class="eyebrow">RESTRICTED AREA</div><h1>Секретная комната</h1>
- <div class="card">
-  <h3>🔐 Доступ к секретной зоне</h3>
-  <p class="muted">Введи секретный код, чтобы открыть комнату.</p>
-  <input id="secretCode" type="password" placeholder="Введите код">
-  <button class="btn purple" onclick="unlock()">РАЗБЛОКИРОВАТЬ</button>
-  <p class="muted" id="secretResult"></p>
-  <div id="secretContent" style="display:none">
-   <hr>
-   <h2>Добро пожаловать! 👾</h2>
-   <p class="muted">Ты нашёл секретную комнату CLASS UNIVERSE.</p>
-   <p>Здесь начинается другая история.</p>
-   <div class="eyebrow">YOU ARE ONE OF US</div>
-  </div>
- </div>
- </section>
-
-<section class="page" id="account">
+<section class="page" id="profile">
  <div class="eyebrow">YOUR IDENTITY</div><h1>Мой профиль</h1>
  <div class="card">
-  <div class="profile"><div class="avatar" id="myAvatar">?</div><div><h3 id="myName">Гость</h3><p class="muted">Участник CLASS UNIVERSE</p></div></div>
+  <div class="person">
+   <div class="avatar" id="profileAvatar">?</div>
+   <div class="personinfo"><b id="profileName">Участник</b><p class="muted">CLASS UNIVERSE MEMBER</p></div>
+  </div>
   <hr>
-  <label>Твоё имя</label><input id="accountName" maxlength="30" placeholder="Имя">
-  <label>О себе</label><textarea id="accountBio" maxlength="150" placeholder="Расскажи о себе"></textarea>
-  <button class="btn purple" onclick="saveProfile()">Сохранить профиль</button>
- </div>
- <div class="card" style="margin-top:15px">
-  <h3>Данные браузера</h3>
-  <p class="muted">В этой версии данные хранятся локально на устройстве.</p>
-  <button class="btn dark" onclick="exportData()">Экспортировать данные</button>
+  <label>Имя в классе</label>
+  <input id="editName" maxlength="30">
+  <label>О себе</label>
+  <textarea id="editBio" maxlength="150" placeholder="Немного о себе..."></textarea>
+  <button class="btn purple" onclick="updateProfile()">СОХРАНИТЬ ИЗМЕНЕНИЯ</button>
   <hr>
-  <button class="btn danger" onclick="resetData()">Удалить все локальные данные</button>
+  <p class="muted" id="accountEmail"></p>
+  <button class="btn dark" onclick="logout()">ВЫЙТИ ИЗ АККАУНТА</button>
  </div>
 </section>
-
-<footer>CLASS UNIVERSE © 2026 · CREATED FOR OUR CLASS</footer>
+<footer>CLASS UNIVERSE © 2026 · YOUR CLASS DIGITAL WORLD</footer>
 </main>
 </div>
 
-<div class="modal" id="modal">
- <div class="modal-box">
-  <h2>CLASS UNIVERSE</h2>
-  <p class="muted" id="modalText"></p>
-  <button class="btn purple" onclick="closeModal()">ПОНЯТНО</button>
- </div>
-</div>
-
 <script>
-const KEY="class_universe_black_v1";
-const defaults={people:[],posts:[],messages:[],memories:[],profile:{name:"",bio:""},votes:[]};
-let db;
-try{db={...defaults,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch(e){db={...defaults}}
-function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function modal(t){document.getElementById("modalText").textContent=t;document.getElementById("modal").classList.add("show")}
-function closeModal(){document.getElementById("modal").classList.remove("show")}
+const SUPABASE_URL="https://iluagtxeqfzzobrlpblq.supabase.co";
+const SUPABASE_KEY="sb_publishable_IfQ0hxAPFjtJZ1d6RZhxbg_9VCgSejK";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let user=null,profile=null,profiles=[],posts=[],likes=[],messages=[];
+const $=id=>document.getElementById(id);
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function status(t){$("authStatus").textContent=t}
 function go(id){
  document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
- document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.page===id));
- document.getElementById(id).classList.add("active");
- render();window.scrollTo({top:0,behavior:"smooth"});
+ document.querySelectorAll(".nav[data-page]").forEach(x=>x.classList.toggle("active",x.dataset.page===id));
+ $(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"});
 }
-document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
-function currentName(){return db.profile.name||"Участник"}
-function addPerson(){
- let n=document.getElementById("personName").value.trim();
- let f=document.getElementById("personFact").value.trim();
- if(!n)return modal("Введи имя участника.");
- if(db.people.some(p=>p.name.toLowerCase()===n.toLowerCase()))return modal("Такой участник уже существует.");
- db.people.push({id:Date.now(),name:n,fact:f,points:0});
- document.getElementById("personName").value="";
- document.getElementById("personFact").value="";
- save();
+document.querySelectorAll(".nav[data-page]").forEach(b=>b.onclick=()=>go(b.dataset.page));
+function showApp(on){
+ $("authScreen").classList.toggle("hidden",on);
+ $("app").classList.toggle("hidden",!on);
+ $("userbar").textContent=on?(profile?.display_name||"Участник"):"НЕ АВТОРИЗОВАН";
 }
-function addPost(){
- let t=document.getElementById("postTitle").value.trim();
- let body=document.getElementById("postText").value.trim();
- let image=document.getElementById("postImage").value.trim();
- if(!t||!body)return modal("Заполни заголовок и текст.");
- if(image&&!/^https:\/\/[^\s]+$/i.test(image))return modal("Ссылка на изображение должна начинаться с https://");
- db.posts.unshift({id:Date.now(),title:t,text:body,category:document.getElementById("postCategory").value,image,author:currentName(),likes:[]});
- ["postTitle","postText","postImage"].forEach(id=>document.getElementById(id).value="");
- save();
+async function register(){
+ const name=$("regName").value.trim(),email=$("email").value.trim(),password=$("password").value;
+ if(name.length<2)return status("Введи имя (минимум 2 символа).");
+ if(!email||password.length<8)return status("Проверь почту и пароль (минимум 8 символов).");
+ $("registerBtn").disabled=true;
+ const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:name}}});
+ $("registerBtn").disabled=false;
+ if(error)return status(error.message);
+ if(data.session){user=data.user;await loadAll();showApp(true);return}
+ status("Аккаунт создан! Проверь почту и подтверди регистрацию. Затем войди.");
 }
-function likePost(id){
- let p=db.posts.find(x=>x.id===id);if(!p)return;
- let who=currentName();
- p.likes=p.likes||[];
- if(p.likes.includes(who))p.likes=p.likes.filter(x=>x!==who);
- else p.likes.push(who);
- save();
+async function login(){
+ const email=$("email").value.trim(),password=$("password").value;
+ if(!email||!password)return status("Введи почту и пароль.");
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error)return status(error.message);
+ user=data.user;await loadAll();showApp(true);
 }
-function addMessage(){
- let t=document.getElementById("messageText").value.trim();
- if(!t)return modal("Напиши сообщение.");
- db.messages.unshift({id:Date.now(),text:t,author:document.getElementById("anonymous").checked?"Аноним":currentName()});
- document.getElementById("messageText").value="";
- save();
+async function logout(){
+ await db.auth.signOut();user=null;profile=null;showApp(false);
 }
-function addMemory(){
- let t=document.getElementById("memoryTitle").value.trim();
- let body=document.getElementById("memoryText").value.trim();
- if(!t||!body)return modal("Заполни название и описание.");
- db.memories.unshift({id:Date.now(),title:t,text:body,date:document.getElementById("memoryDate").value,author:currentName()});
- ["memoryTitle","memoryText","memoryDate"].forEach(id=>document.getElementById(id).value="");
- save();
-}
-function saveProfile(){
- let n=document.getElementById("accountName").value.trim();
- if(!n)return modal("Введи своё имя.");
- db.profile={name:n,bio:document.getElementById("accountBio").value.trim()};
- save();modal("Профиль обновлён!");
-}
-function deleteItem(type,id){
- if(!confirm("Удалить эту запись?"))return;
- db[type]=db[type].filter(x=>x.id!==id);save();
+async function loadAll(){
+ if(!user)return;
+ const [pr,po,li,me]=await Promise.all([
+  db.from("class_profiles").select("*").order("created_at",{ascending:true}),
+  db.from("class_posts").select("*").order("created_at",{ascending:false}).limit(100),
+  db.from("class_likes").select("*"),
+  db.from("messages").select("*").order("created_at",{ascending:false}).limit(100)
+ ]);
+ if(pr.error||po.error||li.error){console.error(pr.error,po.error,li.error);return alert("Ошибка загрузки. Проверь таблицы и политики Supabase.");}
+ profiles=pr.data||[];posts=po.data||[];likes=li.data||[];messages=me.error?[]:(me.data||[]);
+ profile=profiles.find(p=>p.id===user.id);
+ if(!profile){
+  const name=user.user_metadata?.display_name||"Участник";
+  const result=await db.from("class_profiles").insert({id:user.id,display_name:name}).select().single();
+  if(!result.error){profile=result.data;profiles.push(profile)}
+ }
+ render();
 }
 function render(){
- document.getElementById("headerUser").textContent=(db.profile.name||"ГОСТЬ").toUpperCase();
- document.getElementById("statPeople").textContent=db.people.length;
- document.getElementById("statPosts").textContent=db.posts.length;
- document.getElementById("statMessages").textContent=db.messages.length;
- document.getElementById("myName").textContent=db.profile.name||"Гость";
- document.getElementById("myAvatar").textContent=(db.profile.name||"?")[0].toUpperCase();
- document.getElementById("accountName").value=db.profile.name||"";
- document.getElementById("accountBio").value=db.profile.bio||"";
- document.getElementById("peopleList").innerHTML=db.people.length?db.people.map(p=>`
- <div class="card"><div class="profile"><div class="avatar">${esc(p.name[0].toUpperCase())}</div><div><b>${esc(p.name)}</b><p class="muted">${esc(p.fact||"Участник класса")}</p></div></div><p class="muted">⭐ ${p.points||0} баллов</p></div>`).join(""):'<div class="empty">Пока нет участников. Добавь первого!</div>';
- document.getElementById("ratingList").innerHTML=db.people.length?[...db.people].sort((a,b)=>(b.points||0)-(a.points||0)).map((p,i)=>`
- <div class="rank"><div class="rank-number">#${i+1}</div><div class="member"><div class="avatar">${esc(p.name[0])}</div><b>${esc(p.name)}</b></div><span class="muted">${p.points||0} XP</span></div>`).join(""):'<div class="empty">Рейтинг пока пуст.</div>';
- const posts=db.posts;
- document.getElementById("postsList").innerHTML=posts.length?posts.map(p=>`
- <article class="post"><div class="post-head"><span class="tag">${esc(p.category)}</span><span class="muted">${esc(p.author)}</span></div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>${p.image?`<img src="${esc(p.image)}" alt="Изображение публикации" style="width:100%;max-height:350px;object-fit:contain;border-radius:9px" loading="lazy" onerror="this.style.display='none'">`:""}<div class="post-actions"><button class="small-btn" onclick="likePost(${p.id})">♥ ${p.likes?.length||0}</button></div></article>`).join(""):'<div class="empty">Публикаций пока нет.</div>';
- document.getElementById("recentPosts").innerHTML=posts.slice(0,3).map(p=>`<div class="post"><b>${esc(p.title)}</b><p>${esc(p.text.slice(0,130))}</p><span class="muted">${esc(p.author)}</span></div>`).join("")||'<div class="empty">Пока нет событий.</div>';
- document.getElementById("messagesList").innerHTML=db.messages.map(m=>`<div class="post"><div class="post-head"><b>${esc(m.author)}</b><span class="muted">Послание</span></div><p>${esc(m.text)}</p></div>`).join("")||'<div class="empty">Сообщений пока нет.</div>';
- document.getElementById("memoryList").innerHTML=db.memories.map(m=>`<div class="post"><span class="tag">${esc(m.date||"Без даты")}</span><h3>${esc(m.title)}</h3><p>${esc(m.text)}</p><span class="muted">Добавил: ${esc(m.author)}</span></div>`).join("")||'<div class="empty">Воспоминаний пока нет.</div>';
+ $("userbar").textContent=profile?.display_name||"Участник";
+ $("peopleCount").textContent=profiles.length;
+ $("postCount").textContent=posts.length;
+ $("messageCount").textContent=messages.length;
+ $("profileName").textContent=profile?.display_name||"Участник";
+ $("profileAvatar").textContent=(profile?.display_name||"?")[0].toUpperCase();
+ $("editName").value=profile?.display_name||"";
+ $("editBio").value=profile?.bio||"";
+ $("accountEmail").textContent=user?.email||"";
+ renderPeople();renderFeed();renderChat();renderRating();
+ $("homeFeed").innerHTML=posts.slice(0,3).map(postCard).join("")||'<div class="empty">Пока нет публикаций.</div>';
 }
-const questions=[
- {q:"Что делает наш класс особенным?",a:["Наша дружба","Только уроки","Ничего"],correct:0},
- {q:"Что важнее всего в коллективе?",a:["Поддержка и уважение","Споры","Игнорирование"],correct:0},
- {q:"Что лучше сохранить на память?",a:["Общие фотографии и истории","Домашние задания","Контрольные"],correct:0},
- {q:"Как нужно относиться к одноклассникам?",a:["С уважением","С насмешками","Безразлично"],correct:0}
-];
-let qi=0,score=0;
-function startQuiz(){qi=0;score=0;showQuestion()}
-function showQuestion(){
- if(qi>=questions.length){document.getElementById("quiz").innerHTML=`<h2>Результат: ${score}/${questions.length}</h2><p class="muted">Спасибо за игру!</p><button class="btn purple" onclick="startQuiz()">ЕЩЁ РАЗ</button>`;return}
- let q=questions[qi];
- document.getElementById("quiz").innerHTML=`<p class="muted">ВОПРОС ${qi+1} ИЗ ${questions.length}</p><h3>${q.q}</h3>${q.a.map((a,i)=>`<button class="quiz-option" onclick="answer(${i})">${esc(a)}</button>`).join("")}`;
+function renderPeople(){
+ const q=($("peopleSearch").value||"").toLowerCase();
+ const found=profiles.filter(p=>(p.display_name||"").toLowerCase().includes(q));
+ $("peopleList").innerHTML=found.map(p=>`
+ <div class="card"><div class="person"><div class="avatar">${safe((p.display_name||"?")[0].toUpperCase())}</div><div class="personinfo"><b>${safe(p.display_name)}</b><p class="muted">${safe(p.bio||"Участник нашей вселенной")}</p></div></div></div>`).join("")||'<div class="empty">Участники пока не найдены.</div>';
 }
-function answer(i){if(i===questions[qi].correct)score++;qi++;showQuestion()}
-const tasks=["Скажи однокласснику комплимент.","Вспомни самый смешной момент в школе.","Расскажи интересный факт о себе.","Назови три вещи, за которые любишь свой класс.","Поделись хорошим воспоминанием.","Придумай название для фильма о вашем классе."];
-function randomTask(){document.getElementById("taskText").textContent=tasks[Math.floor(Math.random()*tasks.length)]}
-function pickPerson(){let p=db.people;if(!p.length)return document.getElementById("randomPerson").textContent="Сначала добавьте учеников.";document.getElementById("randomPerson").textContent="Сегодня выбираем: "+p[Math.floor(Math.random()*p.length)].name+" 🎉"}
-function unlock(){
- if(document.getElementById("secretCode").value==="UNIVERSE"){
- document.getElementById("secretContent").style.display="block";
- document.getElementById("secretResult").textContent="ДОСТУП ОТКРЫТ ✓";
- }else document.getElementById("secretResult").textContent="Неверный код.";
+function postCard(p){
+ const author=profiles.find(x=>x.id===p.user_id);
+ const count=likes.filter(l=>l.post_id===p.id).length;
+ const liked=likes.some(l=>l.post_id===p.id&&l.user_id===user.id);
+ return `<article class="post">
+ <div class="posttop"><span class="tag">${safe(p.category)}</span><span class="muted">${safe(author?.display_name||"Участник")}</span></div>
+ <h3>${safe(p.title)}</h3><p>${safe(p.content)}</p>
+ <div class="actions"><button class="small" onclick="toggleLike('${p.id}')">${liked?"♥":"♡"} ${count}</button>
+ ${p.user_id===user.id?`<button class="small" onclick="deletePost('${p.id}')">Удалить</button>`:""}</div>
+ </article>`;
 }
-function exportData(){
- let blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
- let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="class-universe-backup.json";a.click();URL.revokeObjectURL(a.href);
+function renderFeed(){
+ $("feedList").innerHTML=posts.map(postCard).join("")||'<div class="empty">Будь первым, кто опубликует запись!</div>';
 }
-function resetData(){
- if(!confirm("ВНИМАНИЕ! Удалить все данные на этом устройстве?"))return;
- localStorage.removeItem(KEY);db={...defaults};render();modal("Локальные данные удалены.");
+async function createPost(){
+ const title=$("postTitle").value.trim(),content=$("postContent").value.trim();
+ if(!title||!content)return alert("Заполни заголовок и текст.");
+ const {error}=await db.from("class_posts").insert({
+  user_id:user.id,title,content,category:$("postCategory").value
+ });
+ if(error)return alert(error.message);
+ $("postTitle").value="";$("postContent").value="";
+ await loadAll();
 }
-render();
+async function toggleLike(id){
+ const existing=likes.find(l=>l.post_id===id&&l.user_id===user.id);
+ const result=existing
+ ?await db.from("class_likes").delete().eq("post_id",id).eq("user_id",user.id)
+ :await db.from("class_likes").insert({post_id:id,user_id:user.id});
+ if(result.error)return alert(result.error.message);
+ await loadAll();
+}
+async function deletePost(id){
+ if(!confirm("Удалить свою публикацию?"))return;
+ const {error}=await db.from("class_posts").delete().eq("id",id).eq("user_id",user.id);
+ if(error)return alert(error.message);
+ await loadAll();
+}
+async function sendMessage(){
+ const content=$("chatText").value.trim();
+ if(!content)return;
+ const {error}=await db.from("messages").insert({author:profile?.display_name||"Участник",content});
+ if(error)return alert(error.message);
+ $("chatText").value="";await loadAll();
+}
+function renderChat(){
+ $("chatList").innerHTML=messages.map(m=>`
+ <div class="post"><div class="posttop"><b>${safe(m.author)}</b><span class="muted">${m.created_at?new Date(m.created_at).toLocaleString("ru-RU"):""}</span></div><p>${safe(m.content)}</p></div>`).join("")||'<div class="empty">Чат пока пуст. Начни общение!</div>';
+}
+function renderRating(){
+ const counts=profiles.map(p=>({
+  p,count:posts.filter(x=>x.user_id===p.id).length+
+  likes.filter(x=>posts.some(post=>post.id===x.post_id&&post.user_id===p.id)).length
+ })).sort((a,b)=>b.count-a.count);
+ $("ratingList").innerHTML=counts.map((x,i)=>`
+ <div class="rank"><div class="ranknum">#${i+1}</div><div class="person" style="flex:1"><div class="avatar">${safe((x.p.display_name||"?")[0])}</div><b>${safe(x.p.display_name)}</b></div><span class="muted">${x.count} XP</span></div>`).join("")||'<div class="empty">Пока нет участников.</div>';
+}
+async function updateProfile(){
+ const display_name=$("editName").value.trim(),bio=$("editBio").value.trim();
+ if(display_name.length<2)return alert("Имя должно содержать минимум 2 символа.");
+ const {error}=await db.from("class_profiles").update({display_name,bio}).eq("id",user.id);
+ if(error)return alert(error.message);
+ await loadAll();alert("Профиль обновлён!");
+}
+db.auth.onAuthStateChange((_event,session)=>{
+ user=session?.user||null;
+ if(user){showApp(true);setTimeout(()=>loadAll(),0)}
+ else{showApp(false)}
+});
+(async()=>{
+ const {data}=await db.auth.getSession();
+ user=data.session?.user||null;
+ if(user){await loadAll();showApp(true)}
+ else showApp(false);
+})();
 </script>
 </body>
 </html>
