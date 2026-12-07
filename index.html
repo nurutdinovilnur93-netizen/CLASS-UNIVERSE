@@ -4,594 +4,376 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090000">
+<meta name="theme-color" content="#080808">
 <title>CLASS UNIVERSE</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#080808;--panel:#111;--line:#292929;--white:#fff;--muted:#888;--accent:#a78bfa}
 *{box-sizing:border-box}
-:root{
- --bg:#090000;
- --panel:#190609;
- --line:#54202a;
- --red:#ff173b;
- --red2:#a90020;
- --text:#fff1f2;
- --muted:#c49a9f;
+body{margin:0;background:var(--bg);color:white;font-family:Inter,Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{height:68px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#080808ed;backdrop-filter:blur(15px);z-index:10}
+.logo{font-weight:900;letter-spacing:2px;font-size:18px}.logo span{color:var(--accent)}
+.user-small{font-size:12px;color:#aaa}
+.layout{display:grid;grid-template-columns:225px 1fr;max-width:1450px;margin:auto}
+aside{padding:25px 15px;border-right:1px solid var(--line);min-height:calc(100vh - 68px)}
+.nav-title{font-size:10px;color:#666;letter-spacing:2px;margin:20px 12px 10px}
+.nav{width:100%;display:flex;gap:12px;padding:13px;background:none;color:#999;border:0;border-radius:9px;text-align:left;margin:3px 0;font-size:12px}
+.nav:hover,.nav.active{background:#202020;color:white}
+.nav.active{border-left:3px solid var(--accent)}
+main{padding:32px 5%;min-width:0}
+.page{display:none;animation:appear .25s}.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{padding:35px;border:1px solid #292929;border-radius:18px;background:radial-gradient(ellipse at 90% 10%,#39264e,transparent 45%),linear-gradient(130deg,#171717,#090909);margin-bottom:23px}
+.hero h1{font-size:clamp(28px,5vw,49px);margin:12px 0;font-weight:900}
+.hero p{color:#aaa;line-height:1.7;font-size:13px}
+.eyebrow{color:var(--accent);font-size:10px;letter-spacing:3px;font-weight:800}
+.btn{background:white;color:black;border:0;border-radius:9px;padding:12px 17px;font-size:12px;font-weight:800}
+.btn:hover{opacity:.8}.btn.dark{background:#252525;color:white;border:1px solid #333}.btn.purple{background:var(--accent);color:#100b1b}.btn.danger{background:#54202b;color:white}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:18px 0}
+.card{background:var(--panel);border:1px solid var(--line);padding:19px;border-radius:14px;min-width:0}
+.stat{font-size:29px;font-weight:900;margin:8px 0}
+.muted{color:var(--muted);font-size:12px}
+.section-title{font-size:21px;font-weight:800;margin:28px 0 15px}
+input,textarea,select{width:100%;background:#090909;border:1px solid #333;border-radius:9px;color:white;padding:13px;outline:none;margin:6px 0 12px}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+textarea{resize:vertical;min-height:100px}
+label{font-size:11px;color:#aaa}
+.post{background:#111;border:1px solid #292929;border-radius:13px;padding:18px;margin:12px 0}
+.post-head{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.post h3{margin:14px 0 8px;font-size:17px}
+.post p{color:#bbb;line-height:1.7;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.post-actions{display:flex;gap:9px;margin-top:15px;flex-wrap:wrap}
+.small-btn{background:#202020;color:#ddd;border:1px solid #333;padding:9px 12px;border-radius:8px;font-size:11px}
+.small-btn:hover{border-color:var(--accent)}
+.tag{font-size:10px;color:var(--accent);background:#282033;padding:6px 9px;border-radius:20px}
+.profile{display:flex;align-items:center;gap:13px}
+.avatar{width:45px;height:45px;display:grid;place-items:center;background:linear-gradient(135deg,#6d4ba0,#27202f);border-radius:13px;font-weight:900;flex-shrink:0}
+.rank{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #292929}
+.rank-number{font-size:20px;font-weight:900;color:var(--accent);width:38px}
+.member{display:flex;align-items:center;gap:10px;flex:1}
+.member .avatar{width:37px;height:37px}
+.empty{text-align:center;padding:30px;color:#666;font-size:13px}
+.quiz-option{width:100%;text-align:left;background:#191919;color:white;border:1px solid #333;border-radius:9px;padding:14px;margin:6px 0}
+.quiz-option:hover{border-color:var(--accent)}
+hr{border:0;border-top:1px solid #292929;margin:20px 0}
+footer{text-align:center;color:#555;font-size:10px;padding:30px}
+.modal{position:fixed;inset:0;background:#000c;display:none;place-items:center;padding:20px;z-index:30}
+.modal.show{display:grid}
+.modal-box{background:#151515;border:1px solid #444;border-radius:16px;padding:25px;width:min(400px,100%)}
+@media(max-width:760px){
+.layout{display:block}aside{min-height:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px;display:flex;overflow-x:auto;gap:4px}
+.nav-title{display:none}.nav{width:auto;white-space:nowrap;padding:11px;font-size:11px}
+main{padding:22px 15px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero{padding:23px}
 }
-body{
- margin:0;min-height:100vh;color:var(--text);
- font-family:Arial,sans-serif;background:#090000;
-}
-body:before{
- content:"";position:fixed;inset:0;z-index:-2;
- background:
- radial-gradient(ellipse at 10% 10%,#a000254d,transparent 40%),
- radial-gradient(ellipse at 90% 15%,#ff001f35,transparent 40%),
- radial-gradient(ellipse at 50% 100%,#75001055,transparent 45%),
- linear-gradient(135deg,#080000,#190308 55%,#080000);
-}
-body:after{
- content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
- background-image:linear-gradient(#ff303008 1px,transparent 1px),linear-gradient(90deg,#ff303008 1px,transparent 1px);
- background-size:45px 45px;
-}
-header{
- min-height:220px;padding:45px 20px;
- display:flex;flex-direction:column;justify-content:center;align-items:center;
- text-align:center;background:linear-gradient(120deg,#35000b,#180006);
- border-bottom:1px solid #ff183844;
-}
-header h1{
- font-size:clamp(32px,5vw,58px);margin:0 0 15px;
- text-shadow:0 0 15px #ff001f,0 0 40px #ff001f;
-}
-header p{color:#f0b8c0;margin:0}
-main{
- width:min(1600px,96%);margin:28px auto 50px;
- display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
- gap:20px;align-items:start;
-}
-.panel,.story{
- background:rgba(25,5,9,.92);border:1px solid #ff183833;
- border-radius:18px;padding:20px;min-width:0;
- box-shadow:0 12px 40px #0008,0 0 15px #ff001f0c;
-}
-.panel h2{font-size:19px;margin:0 0 17px}
-main>.panel:nth-child(1){grid-column:span 4}
-main>.panel:nth-child(2){grid-column:span 4}
-main>.panel:nth-child(3){grid-column:span 4}
-main>.panel:nth-child(4){grid-column:span 5}
-main>.panel:nth-child(5){grid-column:span 7}
-main>.panel:nth-child(6){grid-column:span 4}
-main>.panel:nth-child(7){grid-column:span 4}
-main>.panel:nth-child(8){grid-column:span 4}
-main>.panel:nth-child(9){grid-column:span 6}
-main>.panel:nth-child(10){grid-column:span 6}
-main>.toolbar,main>#stories{grid-column:span 12}
-label{display:block;color:#f5b7c0;font-size:13px;font-weight:bold;margin:13px 0 7px}
-input,textarea,select{
- width:100%;padding:13px 14px;border:1px solid #65101f;
- border-radius:11px;background:#100307;color:white;font:inherit;outline:none;
-}
-input:focus,textarea:focus,select:focus{border-color:#ff1744;box-shadow:0 0 0 3px #ff174433}
-textarea{min-height:95px;resize:vertical}
-button{
- border:0;border-radius:10px;padding:11px 15px;
- background:linear-gradient(135deg,#ff002b,#a00020);
- color:white;font-weight:bold;cursor:pointer;transition:.2s;
-}
-button:hover{box-shadow:0 0 20px #ff003c66;filter:brightness(1.2);transform:translateY(-1px)}
-button:disabled{opacity:.55;cursor:default;transform:none}
-.secondary{background:#ffffff0c;border:1px solid #ffffff20;box-shadow:none}
-.delete{background:#650014;border:1px solid #a90020;box-shadow:none}
-.hint,.meta{font-size:12px;color:var(--muted)}
-.error{color:#ff8799;font-size:13px}
-.success{color:#8af0ac;font-size:13px}
-.notice{padding:12px;background:#ff002b12;border:1px solid #ff183855;border-radius:11px;color:#ffb3bd;font-size:13px;line-height:1.5;margin-top:13px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}
-.stat{background:linear-gradient(145deg,#ff002b25,#a0002015);border:1px solid #ff183855;border-radius:13px;padding:15px 5px;text-align:center}
-.stat strong{display:block;font-size:24px;color:#ff405d;margin-bottom:5px}
-.stat span{font-size:11px;color:var(--muted)}
-.profile-row{display:flex;gap:12px;align-items:center}
-.avatar{width:55px;height:55px;border-radius:50%;display:grid;place-items:center;background:#ff173b22;border:1px solid #ff405d;font-size:27px;flex-shrink:0}
-.profile-fields{flex:1;min-width:0}
-.actions,.reactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
-.tag{background:#ff002b22;color:#ff7188;border:1px solid #ff183855;padding:6px 10px;border-radius:30px;font-size:11px;font-weight:bold}
-.top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:13px;flex-wrap:wrap}
-.story h3{font-size:20px;margin:0 0 10px}
-.story p{line-height:1.7;color:#ffe2e5;white-space:pre-wrap;overflow-wrap:anywhere}
-.like{background:#ff002b25;color:#ff7188;border:1px solid #ff183855;box-shadow:none}
-.like.liked{background:#d0002b;color:white}
-.react{background:#ffffff0c;border:1px solid #ffffff20;box-shadow:none;padding:8px 11px}
-.react.selected{background:#a00035;border-color:#ff405d}
-.comment-box{display:none;margin-top:15px;padding-top:14px;border-top:1px solid var(--line)}
-.comment-list,.top-list,.activity-list,.chat-list{display:grid;gap:9px}
-.comment,.top-item,.activity-item,.chat-message{background:#ffffff09;border:1px solid var(--line);border-radius:11px;padding:11px;overflow-wrap:anywhere}
-.comment p{margin:6px 0;line-height:1.5}
-.comment small,.top-item small,.activity-item small{display:block;color:var(--muted);margin-top:4px}
-.rank{font-size:22px;font-weight:900;color:#ff405d;min-width:32px}
-.top-item{display:flex;align-items:center;gap:12px}
-.empty{text-align:center;color:var(--muted);padding:22px 12px;background:#ffffff08;border:1px dashed var(--line);border-radius:13px}
-.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:10px 0}
-.toolbar h2{margin:0;flex:1;font-size:23px}
-.toolbar input{max-width:300px}
-.toolbar select{max-width:220px}
-#stories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.admin{background:linear-gradient(145deg,#30000c,#160308)}
-#adminArea{display:none}
-#chatMessages{max-height:350px;overflow-y:auto;margin-top:15px}
-.chat-message strong{color:#ff7188}
-.chat-message p{white-space:pre-wrap;line-height:1.5}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:30px;border-top:1px solid #ff183833}
-@media(max-width:1000px){
- main{grid-template-columns:repeat(2,minmax(0,1fr))}
- main>.panel,main>.panel:nth-child(n),main>.toolbar,main>#stories{grid-column:span 1}
- main>.panel:nth-child(4),main>.panel:nth-child(5),main>.toolbar,main>#stories{grid-column:span 2}
-}
-@media(max-width:650px){
- header{min-height:180px;padding:30px 12px}
- main{width:94%;grid-template-columns:1fr;gap:14px}
- main>.panel,main>.panel:nth-child(n),main>.toolbar,main>#stories{grid-column:1}
- .panel{padding:16px}
- #stories{grid-template-columns:1fr}
- .stats{grid-template-columns:repeat(2,1fr)}
- .toolbar h2{flex-basis:100%}
- .toolbar input,.toolbar select{max-width:none;flex:1 1 100%}
-}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.user-small{display:none}}
 </style>
 </head>
 <body>
 
 <header>
-<h1>🔴 Истории нашего класса</h1>
-<p>Наши воспоминания. Наша дружба. Наша история.</p>
+ <div class="logo">CLASS <span>UNIVERSE</span></div>
+ <div class="user-small" id="headerUser">ГОСТЬ</div>
 </header>
 
+<div class="layout">
+<aside>
+ <div>
+ <div class="nav-title">ОСНОВНОЕ</div>
+ <button class="nav active" data-page="home">⌂ Главная</button>
+ <button class="nav" data-page="people">♙ Ученики</button>
+ <button class="nav" data-page="rating">♛ Рейтинг</button>
+ <div class="nav-title">СООБЩЕСТВО</div>
+ <button class="nav" data-page="memes">▣ Мемы</button>
+ <button class="nav" data-page="messages">✉ Послания</button>
+ <button class="nav" data-page="history">◷ История класса</button>
+ <div class="nav-title">РАЗВЛЕЧЕНИЯ</div>
+ <button class="nav" data-page="games">🎮 Мини-игры</button>
+ <button class="nav" data-page="secret">🔒 Секретная комната</button>
+ <div class="nav-title">АККАУНТ</div>
+ <button class="nav" data-page="account">⚙ Мой профиль</button>
+ </div>
+</aside>
+
 <main>
-<section class="panel">
-<h2>👤 Мой профиль</h2>
-<div class="profile-row">
-<div class="avatar" id="avatarPreview">😎</div>
-<div class="profile-fields">
-<input id="profileName" maxlength="30" placeholder="Твоё имя">
-<input id="profileStatus" maxlength="60" placeholder="Твой статус" style="margin-top:8px">
-</div>
-</div>
-<label>Выбери аватар</label>
-<div class="actions" id="avatarChoices">
-<button type="button" class="secondary" data-avatar="😎">😎</button>
-<button type="button" class="secondary" data-avatar="🦊">🦊</button>
-<button type="button" class="secondary" data-avatar="🐼">🐼</button>
-<button type="button" class="secondary" data-avatar="🐸">🐸</button>
-<button type="button" class="secondary" data-avatar="👑">👑</button>
-<button type="button" class="secondary" data-avatar="❤️">❤️</button>
-</div>
-<button type="button" id="saveProfile" style="margin-top:12px">Сохранить профиль</button>
-<p id="profileStatusMessage" class="hint"></p>
+<section class="page active" id="home">
+ <div class="hero">
+  <div class="eyebrow">WELCOME TO YOUR UNIVERSE</div>
+  <h1>НАША ИСТОРИЯ.<br>НАШИ ПРАВИЛА.</h1>
+  <p>Добро пожаловать в цифровую вселенную нашего класса.<br>Здесь живут воспоминания, дружба и легенды.</p>
+  <button class="btn purple" onclick="go('people')">ОТКРЫТЬ ВСЕЛЕННУЮ →</button>
+ </div>
+ <div class="grid">
+  <div class="card"><div class="muted">УЧАСТНИКИ</div><div class="stat" id="statPeople">0</div><div class="muted">В нашей вселенной</div></div>
+  <div class="card"><div class="muted">ПУБЛИКАЦИИ</div><div class="stat" id="statPosts">0</div><div class="muted">Мемы и записи</div></div>
+  <div class="card"><div class="muted">ПОСЛАНИЯ</div><div class="stat" id="statMessages">0</div><div class="muted">Сообщения класса</div></div>
+ </div>
+ <h2 class="section-title">Последние события</h2>
+ <div id="recentPosts"></div>
+ <div class="card">
+  <div class="eyebrow">CLASS UNIVERSE</div>
+  <h3>Это только начало.</h3>
+  <p class="muted">Создавайте воспоминания, публикуйте мемы и участвуйте в жизни класса.</p>
+ </div>
 </section>
 
-<section class="panel">
-<h2>📊 Статистика класса</h2>
-<div class="stats">
-<div class="stat"><strong id="totalStories">0</strong><span>Историй</span></div>
-<div class="stat"><strong id="totalMessages">0</strong><span>Сообщений</span></div>
-<div class="stat"><strong id="totalLikes">0</strong><span>Лайков</span></div>
-<div class="stat"><strong id="totalComments">0</strong><span>Комментариев</span></div>
-</div>
+<section class="page" id="people">
+ <div class="eyebrow">COMMUNITY</div><h1>Ученики</h1>
+ <p class="muted">Знакомься с участниками нашей вселенной.</p>
+ <div class="card">
+  <h3>Добавить участника</h3>
+  <input id="personName" maxlength="30" placeholder="Имя ученика">
+  <input id="personFact" maxlength="100" placeholder="Интересный факт о нём">
+  <button class="btn purple" onclick="addPerson()">Добавить</button>
+ </div>
+ <div class="grid" id="peopleList"></div>
 </section>
 
-<section class="panel">
-<h2>📅 Воспоминание дня</h2>
-<div id="memoryOfDay" class="empty">Загружаем...</div>
+<section class="page" id="rating">
+ <div class="eyebrow">LEADERBOARD</div><h1>Рейтинг класса</h1>
+ <p class="muted">Участники с наибольшей активностью.</p>
+ <div class="card" id="ratingList"></div>
+ <h2 class="section-title">Номинации</h2>
+ <div class="grid">
+  <div class="card"><h3>🏆 Легенда класса</h3><p class="muted">Выбирается голосованием.</p></div>
+  <div class="card"><h3>😂 Главный мемолог</h3><p class="muted">Автор лучших мемов.</p></div>
+  <div class="card"><h3>⭐ Активист</h3><p class="muted">Самый активный участник.</p></div>
+ </div>
 </section>
 
-<section class="panel">
-<h2>✍️ Поделись историей</h2>
-<form id="storyForm">
-<label>Название истории</label>
-<input id="title" maxlength="70" placeholder="Например: Самый смешной урок" required>
-<label>Твоё имя</label>
-<input id="author" maxlength="30" placeholder="Твоё имя">
-<label>Категория</label>
-<select id="category">
-<option>Смешной случай</option>
-<option>Школьное воспоминание</option>
-<option>Победа и достижение</option>
-<option>Дружба</option>
-<option>Поездка</option>
-<option>Другое</option>
-</select>
-<label>Текст истории</label>
-<textarea id="storyContent" maxlength="1200" placeholder="Расскажи, что произошло..." required></textarea>
-<button id="submitButton" type="submit" style="margin-top:13px">🚀 Опубликовать историю</button>
-<div class="notice">❤️ Публикуйте только добрые истории. Не указывайте чужие секреты и личные данные.</div>
-<p id="status"></p>
-</form>
+<section class="page" id="memes">
+ <div class="eyebrow">MEME CENTER</div><h1>Мемы класса</h1>
+ <div class="card">
+  <h3>Опубликовать мем или запись</h3>
+  <label>Заголовок</label><input id="postTitle" maxlength="70" placeholder="Название публикации">
+  <label>Категория</label>
+  <select id="postCategory"><option>Мем</option><option>Смешной случай</option><option>Школьная жизнь</option><option>Другое</option></select>
+  <label>Текст или ссылка на картинку</label>
+  <textarea id="postText" maxlength="1200" placeholder="Расскажи, что произошло..."></textarea>
+  <input id="postImage" placeholder="Ссылка на изображение (необязательно)">
+  <button class="btn purple" onclick="addPost()">Опубликовать</button>
+ </div>
+ <div id="postsList"></div>
 </section>
 
-<section class="panel">
-<h2>🏆 ТОП-10 историй</h2>
-<div id="topStories" class="top-list"><div class="empty">Загружаем...</div></div>
+<section class="page" id="messages">
+ <div class="eyebrow">MESSAGE CENTER</div><h1>Послания</h1>
+ <p class="muted">Оставь доброе сообщение для одноклассников.</p>
+ <div class="card">
+  <label>Текст послания</label>
+  <textarea id="messageText" maxlength="500" placeholder="Напиши что-нибудь хорошее..."></textarea>
+  <label><input type="checkbox" id="anonymous" style="width:auto"> Отправить анонимно</label>
+  <button class="btn purple" onclick="addMessage()">Отправить</button>
+ </div>
+ <div id="messagesList"></div>
 </section>
 
-<section class="panel">
-<h2>🥇 Рейтинг авторов</h2>
-<div id="authorRanking" class="top-list"><div class="empty">Загружаем...</div></div>
+<section class="page" id="history">
+ <div class="eyebrow">OUR MEMORIES</div><h1>История класса</h1>
+ <p class="muted">Моменты, которые хочется сохранить навсегда.</p>
+ <div class="card">
+  <h3>Добавить воспоминание</h3>
+  <input id="memoryTitle" maxlength="70" placeholder="Название события">
+  <input id="memoryDate" type="date">
+  <textarea id="memoryText" maxlength="1000" placeholder="Что произошло?"></textarea>
+  <button class="btn purple" onclick="addMemory()">Сохранить</button>
+ </div>
+ <div id="memoryList"></div>
 </section>
 
-<section class="panel">
-<h2>🎖️ Достижения</h2>
-<div id="achievements" class="top-list"><div class="empty">Загружаем...</div></div>
+<section class="page" id="games">
+ <div class="eyebrow">ENTERTAINMENT</div><h1>Мини-игры</h1>
+ <div class="card">
+  <h3>🧠 Викторина о школе</h3>
+  <div id="quiz">
+   <p class="muted">Проверь свою внимательность!</p>
+   <button class="btn purple" onclick="startQuiz()">НАЧАТЬ ИГРУ</button>
+  </div>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <h3>🎲 Случайное задание</h3>
+  <p id="taskText" class="muted">Нажми кнопку, чтобы получить задание.</p>
+  <button class="btn dark" onclick="randomTask()">ПОЛУЧИТЬ ЗАДАНИЕ</button>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <h3>🎡 Случайный участник</h3>
+  <p id="randomPerson" class="muted">Кто сегодня станет легендой?</p>
+  <button class="btn dark" onclick="pickPerson()">ВЫБРАТЬ</button>
+ </div>
 </section>
 
-<section class="panel">
-<h2>🔔 Последние события</h2>
-<div id="activityFeed" class="activity-list"><div class="empty">Загружаем...</div></div>
+<section class="page" id="secret">
+ <div class="eyebrow">RESTRICTED AREA</div><h1>Секретная комната</h1>
+ <div class="card">
+  <h3>🔐 Доступ к секретной зоне</h3>
+  <p class="muted">Введи секретный код, чтобы открыть комнату.</p>
+  <input id="secretCode" type="password" placeholder="Введите код">
+  <button class="btn purple" onclick="unlock()">РАЗБЛОКИРОВАТЬ</button>
+  <p class="muted" id="secretResult"></p>
+  <div id="secretContent" style="display:none">
+   <hr>
+   <h2>Добро пожаловать! 👾</h2>
+   <p class="muted">Ты нашёл секретную комнату CLASS UNIVERSE.</p>
+   <p>Здесь начинается другая история.</p>
+   <div class="eyebrow">YOU ARE ONE OF US</div>
+  </div>
+ </div>
+ </section>
+
+<section class="page" id="account">
+ <div class="eyebrow">YOUR IDENTITY</div><h1>Мой профиль</h1>
+ <div class="card">
+  <div class="profile"><div class="avatar" id="myAvatar">?</div><div><h3 id="myName">Гость</h3><p class="muted">Участник CLASS UNIVERSE</p></div></div>
+  <hr>
+  <label>Твоё имя</label><input id="accountName" maxlength="30" placeholder="Имя">
+  <label>О себе</label><textarea id="accountBio" maxlength="150" placeholder="Расскажи о себе"></textarea>
+  <button class="btn purple" onclick="saveProfile()">Сохранить профиль</button>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <h3>Данные браузера</h3>
+  <p class="muted">В этой версии данные хранятся локально на устройстве.</p>
+  <button class="btn dark" onclick="exportData()">Экспортировать данные</button>
+  <hr>
+  <button class="btn danger" onclick="resetData()">Удалить все локальные данные</button>
+ </div>
 </section>
 
-<section class="panel">
-<h2>💬 Чат нашего класса</h2>
-<form id="chatForm">
-<label>Твоё имя</label>
-<input id="chatAuthor" maxlength="30" placeholder="Твоё имя" required>
-<label>Сообщение</label>
-<textarea id="chatText" maxlength="1000" placeholder="Напиши что-нибудь классу..." required></textarea>
-<button id="chatButton" type="submit" style="margin-top:12px">Отправить сообщение 💬</button>
-<p id="chatStatus"></p>
-</form>
-<div id="chatMessages" class="chat-list"><div class="empty">Загружаем чат...</div></div>
-</section>
-
-<section class="panel admin">
-<h2>👑 ADMIN ILNUR</h2>
-<div id="loginArea">
-<p>Вход только для администратора.</p>
-<form id="loginForm">
-<label>Электронная почта</label>
-<input id="email" type="email" placeholder="Твоя почта" required>
-<label>Пароль</label>
-<input id="password" type="password" placeholder="Пароль администратора" required>
-<button type="submit" id="loginButton" style="margin-top:14px">Войти в админ-панель</button>
-</form>
-<p id="loginStatus"></p>
-</div>
-<div id="adminArea">
-<p>👑 Добро пожаловать, администратор!</p>
-<div class="stats">
-<div class="stat"><strong id="storyCount">0</strong><span>Историй</span></div>
-<div class="stat"><strong id="messageCount">0</strong><span>Сообщений</span></div>
-<div class="stat"><strong id="likeCount">0</strong><span>Лайков</span></div>
-</div>
-<button id="logoutButton">Выйти из аккаунта</button>
-</div>
-</section>
-
-<div class="toolbar">
-<h2>🌟 Истории класса</h2>
-<input id="search" placeholder="🔎 Поиск по историям...">
-<select id="filterCategory">
-<option value="">Все категории</option>
-<option>Смешной случай</option>
-<option>Школьное воспоминание</option>
-<option>Победа и достижение</option>
-<option>Дружба</option>
-<option>Поездка</option>
-<option>Другое</option>
-</select>
-<select id="sortStories">
-<option value="new">Сначала новые</option>
-<option value="old">Сначала старые</option>
-<option value="likes">По лайкам</option>
-</select>
-<button class="secondary" id="refreshButton">🔄 Обновить</button>
-</div>
-
-<section id="stories" aria-live="polite">
-<div class="empty">Загружаем истории...</div>
-</section>
+<footer>CLASS UNIVERSE © 2026 · CREATED FOR OUR CLASS</footer>
 </main>
+</div>
 
-<footer>Сделано с ❤️ для нашего класса</footer>
+<div class="modal" id="modal">
+ <div class="modal-box">
+  <h2>CLASS UNIVERSE</h2>
+  <p class="muted" id="modalText"></p>
+  <button class="btn purple" onclick="closeModal()">ПОНЯТНО</button>
+ </div>
+</div>
 
 <script>
-const SUPABASE_URL='https://iluagtxeqfzzobrlpblq.supabase.co';
-const SUPABASE_KEY='sb_publishable_IfQ0hxAPFjtJZ1d6RZhxbg_9VCgSejK';
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const $=id=>document.getElementById(id);
-
-let stories=[],messages=[],likes={},reactions={},comments={},activity=[],isAdmin=false;
-let voterId=localStorage.getItem('class_voter_id');
-if(!voterId){voterId=crypto.randomUUID();localStorage.setItem('class_voter_id',voterId)}
-let favorites=JSON.parse(localStorage.getItem('class_favorites')||'[]');
-let profile=JSON.parse(localStorage.getItem('class_profile')||'{"name":"","status":"","avatar":"😎"}');
-
-function esc(v){
- return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const KEY="class_universe_black_v1";
+const defaults={people:[],posts:[],messages:[],memories:[],profile:{name:"",bio:""},votes:[]};
+let db;
+try{db={...defaults,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch(e){db={...defaults}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function modal(t){document.getElementById("modalText").textContent=t;document.getElementById("modal").classList.add("show")}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+function go(id){
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.page===id));
+ document.getElementById(id).classList.add("active");
+ render();window.scrollTo({top:0,behavior:"smooth"});
 }
-function say(el,t,bad=false){el.textContent=t;el.className=bad?'error':'success'}
-function updateProfile(){
- $('profileName').value=profile.name||'';
- $('profileStatus').value=profile.status||'';
- $('avatarPreview').textContent=profile.avatar||'😎';
- $('author').value=profile.name||'';
- $('chatAuthor').value=profile.name||'';
+document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+function currentName(){return db.profile.name||"Участник"}
+function addPerson(){
+ let n=document.getElementById("personName").value.trim();
+ let f=document.getElementById("personFact").value.trim();
+ if(!n)return modal("Введи имя участника.");
+ if(db.people.some(p=>p.name.toLowerCase()===n.toLowerCase()))return modal("Такой участник уже существует.");
+ db.people.push({id:Date.now(),name:n,fact:f,points:0});
+ document.getElementById("personName").value="";
+ document.getElementById("personFact").value="";
+ save();
 }
-$('avatarChoices').addEventListener('click',e=>{
- const b=e.target.closest('[data-avatar]');if(!b)return;
- profile.avatar=b.dataset.avatar;$('avatarPreview').textContent=profile.avatar;
-});
-$('saveProfile').onclick=()=>{
- profile.name=$('profileName').value.trim();
- profile.status=$('profileStatus').value.trim();
- localStorage.setItem('class_profile',JSON.stringify(profile));
- updateProfile();say($('profileStatusMessage'),'Профиль сохранён!');
-};
-updateProfile();
-
-function updateAdminUI(){
- $('loginArea').style.display=isAdmin?'none':'block';
- $('adminArea').style.display=isAdmin?'block':'none';
- render();renderMessages();
+function addPost(){
+ let t=document.getElementById("postTitle").value.trim();
+ let body=document.getElementById("postText").value.trim();
+ let image=document.getElementById("postImage").value.trim();
+ if(!t||!body)return modal("Заполни заголовок и текст.");
+ if(image&&!/^https:\/\/[^\s]+$/i.test(image))return modal("Ссылка на изображение должна начинаться с https://");
+ db.posts.unshift({id:Date.now(),title:t,text:body,category:document.getElementById("postCategory").value,image,author:currentName(),likes:[]});
+ ["postTitle","postText","postImage"].forEach(id=>document.getElementById(id).value="");
+ save();
 }
-async function checkAdmin(session){
- isAdmin=session?.user?.app_metadata?.role==='admin';
- updateAdminUI();
+function likePost(id){
+ let p=db.posts.find(x=>x.id===id);if(!p)return;
+ let who=currentName();
+ p.likes=p.likes||[];
+ if(p.likes.includes(who))p.likes=p.likes.filter(x=>x!==who);
+ else p.likes.push(who);
+ save();
 }
-function updateStats(){
- const totalLikes=Object.values(likes).reduce((a,x)=>a+x.count,0);
- const totalComments=Object.values(comments).reduce((a,x)=>a+x.length,0);
- $('totalStories').textContent=stories.length;
- $('totalMessages').textContent=messages.length;
- $('totalLikes').textContent=totalLikes;
- $('totalComments').textContent=totalComments;
- $('storyCount').textContent=stories.length;
- $('messageCount').textContent=messages.length;
- $('likeCount').textContent=totalLikes;
+function addMessage(){
+ let t=document.getElementById("messageText").value.trim();
+ if(!t)return modal("Напиши сообщение.");
+ db.messages.unshift({id:Date.now(),text:t,author:document.getElementById("anonymous").checked?"Аноним":currentName()});
+ document.getElementById("messageText").value="";
+ save();
 }
-async function loadLikes(){
- const {data,error}=await db.from('story_likes').select('story_id,voter_id');
- if(error){console.error(error.message);return}
- likes={};
- (data||[]).forEach(r=>{
-  const id=String(r.story_id);
-  if(!likes[id])likes[id]={count:0,liked:false};
-  likes[id].count++;
-  if(r.voter_id===voterId)likes[id].liked=true;
- });
+function addMemory(){
+ let t=document.getElementById("memoryTitle").value.trim();
+ let body=document.getElementById("memoryText").value.trim();
+ if(!t||!body)return modal("Заполни название и описание.");
+ db.memories.unshift({id:Date.now(),title:t,text:body,date:document.getElementById("memoryDate").value,author:currentName()});
+ ["memoryTitle","memoryText","memoryDate"].forEach(id=>document.getElementById(id).value="");
+ save();
 }
-async function loadReactions(){
- const {data,error}=await db.from('story_reactions').select('*');
- if(error){console.error(error.message);return}
- reactions={};
- (data||[]).forEach(r=>{
-  const id=String(r.story_id);
-  if(!reactions[id])reactions[id]={};
-  if(!reactions[id][r.reaction])reactions[id][r.reaction]={count:0,mine:false};
-  reactions[id][r.reaction].count++;
-  if(r.voter_id===voterId)reactions[id][r.reaction].mine=true;
- });
+function saveProfile(){
+ let n=document.getElementById("accountName").value.trim();
+ if(!n)return modal("Введи своё имя.");
+ db.profile={name:n,bio:document.getElementById("accountBio").value.trim()};
+ save();modal("Профиль обновлён!");
 }
-async function loadComments(){
- const {data,error}=await db.from('story_comments').select('*').order('created_at',{ascending:true});
- if(error){console.error(error.message);return}
- comments={};
- (data||[]).forEach(c=>{
-  const id=String(c.story_id);
-  if(!comments[id])comments[id]=[];
-  comments[id].push(c);
- });
-}
-async function loadActivity(){
- const {data,error}=await db.from('activity_feed').select('*').order('created_at',{ascending:false}).limit(15);
- if(error){console.error(error.message);return}
- activity=data||[];renderActivity();
-}
-async function loadStories(){
- const {data,error}=await db.from('stories').select('*').order('created_at',{ascending:false});
- if(error){$('stories').innerHTML='<div class="empty">Ошибка загрузки: '+esc(error.message)+'</div>';return}
- stories=data||[];
- await Promise.all([loadLikes(),loadReactions(),loadComments()]);
- render();
-}
-async function loadMessages(){
- const {data,error}=await db.from('messages').select('*').order('created_at',{ascending:false}).limit(100);
- if(error){$('chatMessages').innerHTML='<div class="empty">Ошибка загрузки чата.</div>';return}
- messages=data||[];renderMessages();updateStats();
+function deleteItem(type,id){
+ if(!confirm("Удалить эту запись?"))return;
+ db[type]=db[type].filter(x=>x.id!==id);save();
 }
 function render(){
- const q=$('search').value.trim().toLowerCase();
- const cat=$('filterCategory').value;
- let shown=stories.filter(s=>[s.title,s.content,s.author,s.category].join(' ').toLowerCase().includes(q)&&(!cat||s.category===cat));
- if($('sortStories').value==='old')shown.reverse();
- if($('sortStories').value==='likes')shown.sort((a,b)=>(likes[String(b.id)]?.count||0)-(likes[String(a.id)]?.count||0));
- if(!shown.length){
-  $('stories').innerHTML='<div class="empty">'+(stories.length?'Ничего не найдено.':'Пока историй нет. Добавь первую!')+'</div>';
- }else{
-  $('stories').innerHTML=shown.map(s=>{
-   const id=String(s.id),count=likes[id]?.count||0,liked=likes[id]?.liked||false;
-   const rc=reactions[id]||{},cm=comments[id]||[];
-   const reactionButtons=['❤️','😂','🔥','😎'].map(r=>{
-    const item=rc[r]||{count:0,mine:false};
-    return `<button class="react ${item.mine?'selected':''}" data-reaction="${esc(r)}" data-story="${esc(id)}">${r} ${item.count}</button>`;
-   }).join('');
-   return `<article class="story">
-    <div class="top"><span class="tag">${esc(s.category)}</span><span class="meta">${esc(new Date(s.created_at).toLocaleString('ru-RU'))}</span></div>
-    <h3>${esc(s.title)}</h3><p>${esc(s.content)}</p>
-    <div class="meta">Автор: ${esc(s.author||'Анонимно')}</div>
-    <div class="reactions">${reactionButtons}</div>
-    <div class="actions">
-     <button class="like ${liked?'liked':''}" data-like="${esc(id)}" ${liked?'disabled':''}>❤️ ${count}</button>
-     <button class="secondary" data-comments="${esc(id)}">💬 Комментарии (${cm.length})</button>
-     <button class="secondary" data-favorite="${esc(id)}">${favorites.includes(id)?'⭐ В избранном':'☆ В избранное'}</button>
-     ${isAdmin?`<button class="delete" data-delete-story="${esc(id)}">🗑️ Удалить</button>`:''}
-    </div>
-    <div class="comment-box" id="comments-${esc(id)}">
-     <div class="comment-list">${cm.map(c=>`<div class="comment"><strong>${esc(c.author)}</strong><p>${esc(c.content)}</p><small>${esc(new Date(c.created_at).toLocaleString('ru-RU'))}</small>${isAdmin?` <button class="delete" data-delete-comment="${esc(c.id)}">Удалить</button>`:''}</div>`).join('')||'<div class="hint">Комментариев пока нет.</div>'}</div>
-     <form data-comment-form="${esc(id)}">
-      <input name="author" maxlength="30" placeholder="Твоё имя" value="${esc(profile.name||'')}" required>
-      <textarea name="content" maxlength="500" placeholder="Напиши комментарий..." required style="margin-top:8px;min-height:65px"></textarea>
-      <button style="margin-top:8px">Отправить комментарий</button>
-     </form>
-    </div>
-   </article>`;
-  }).join('');
- }
- renderTop();renderAuthors();renderAchievements();renderFavorites();renderMemory();updateStats();
+ document.getElementById("headerUser").textContent=(db.profile.name||"ГОСТЬ").toUpperCase();
+ document.getElementById("statPeople").textContent=db.people.length;
+ document.getElementById("statPosts").textContent=db.posts.length;
+ document.getElementById("statMessages").textContent=db.messages.length;
+ document.getElementById("myName").textContent=db.profile.name||"Гость";
+ document.getElementById("myAvatar").textContent=(db.profile.name||"?")[0].toUpperCase();
+ document.getElementById("accountName").value=db.profile.name||"";
+ document.getElementById("accountBio").value=db.profile.bio||"";
+ document.getElementById("peopleList").innerHTML=db.people.length?db.people.map(p=>`
+ <div class="card"><div class="profile"><div class="avatar">${esc(p.name[0].toUpperCase())}</div><div><b>${esc(p.name)}</b><p class="muted">${esc(p.fact||"Участник класса")}</p></div></div><p class="muted">⭐ ${p.points||0} баллов</p></div>`).join(""):'<div class="empty">Пока нет участников. Добавь первого!</div>';
+ document.getElementById("ratingList").innerHTML=db.people.length?[...db.people].sort((a,b)=>(b.points||0)-(a.points||0)).map((p,i)=>`
+ <div class="rank"><div class="rank-number">#${i+1}</div><div class="member"><div class="avatar">${esc(p.name[0])}</div><b>${esc(p.name)}</b></div><span class="muted">${p.points||0} XP</span></div>`).join(""):'<div class="empty">Рейтинг пока пуст.</div>';
+ const posts=db.posts;
+ document.getElementById("postsList").innerHTML=posts.length?posts.map(p=>`
+ <article class="post"><div class="post-head"><span class="tag">${esc(p.category)}</span><span class="muted">${esc(p.author)}</span></div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>${p.image?`<img src="${esc(p.image)}" alt="Изображение публикации" style="width:100%;max-height:350px;object-fit:contain;border-radius:9px" loading="lazy" onerror="this.style.display='none'">`:""}<div class="post-actions"><button class="small-btn" onclick="likePost(${p.id})">♥ ${p.likes?.length||0}</button></div></article>`).join(""):'<div class="empty">Публикаций пока нет.</div>';
+ document.getElementById("recentPosts").innerHTML=posts.slice(0,3).map(p=>`<div class="post"><b>${esc(p.title)}</b><p>${esc(p.text.slice(0,130))}</p><span class="muted">${esc(p.author)}</span></div>`).join("")||'<div class="empty">Пока нет событий.</div>';
+ document.getElementById("messagesList").innerHTML=db.messages.map(m=>`<div class="post"><div class="post-head"><b>${esc(m.author)}</b><span class="muted">Послание</span></div><p>${esc(m.text)}</p></div>`).join("")||'<div class="empty">Сообщений пока нет.</div>';
+ document.getElementById("memoryList").innerHTML=db.memories.map(m=>`<div class="post"><span class="tag">${esc(m.date||"Без даты")}</span><h3>${esc(m.title)}</h3><p>${esc(m.text)}</p><span class="muted">Добавил: ${esc(m.author)}</span></div>`).join("")||'<div class="empty">Воспоминаний пока нет.</div>';
 }
-function renderTop(){
- const sorted=[...stories].sort((a,b)=>(likes[String(b.id)]?.count||0)-(likes[String(a.id)]?.count||0)).slice(0,10);
- $('topStories').innerHTML=sorted.length?sorted.map((s,i)=>`<div class="top-item"><span class="rank">${i+1}</span><div><strong>${esc(s.title)}</strong><small>❤️ ${likes[String(s.id)]?.count||0} лайков</small></div></div>`).join(''):'<div class="empty">Пока нет историй.</div>';
+const questions=[
+ {q:"Что делает наш класс особенным?",a:["Наша дружба","Только уроки","Ничего"],correct:0},
+ {q:"Что важнее всего в коллективе?",a:["Поддержка и уважение","Споры","Игнорирование"],correct:0},
+ {q:"Что лучше сохранить на память?",a:["Общие фотографии и истории","Домашние задания","Контрольные"],correct:0},
+ {q:"Как нужно относиться к одноклассникам?",a:["С уважением","С насмешками","Безразлично"],correct:0}
+];
+let qi=0,score=0;
+function startQuiz(){qi=0;score=0;showQuestion()}
+function showQuestion(){
+ if(qi>=questions.length){document.getElementById("quiz").innerHTML=`<h2>Результат: ${score}/${questions.length}</h2><p class="muted">Спасибо за игру!</p><button class="btn purple" onclick="startQuiz()">ЕЩЁ РАЗ</button>`;return}
+ let q=questions[qi];
+ document.getElementById("quiz").innerHTML=`<p class="muted">ВОПРОС ${qi+1} ИЗ ${questions.length}</p><h3>${q.q}</h3>${q.a.map((a,i)=>`<button class="quiz-option" onclick="answer(${i})">${esc(a)}</button>`).join("")}`;
 }
-function renderAuthors(){
- const authors={};
- stories.forEach(s=>{
-  const name=s.author||'Анонимно';
-  if(!authors[name])authors[name]={stories:0,likes:0};
-  authors[name].stories++;authors[name].likes+=likes[String(s.id)]?.count||0;
- });
- const sorted=Object.entries(authors).sort((a,b)=>b[1].likes-a[1].likes||b[1].stories-a[1].stories).slice(0,10);
- $('authorRanking').innerHTML=sorted.length?sorted.map((a,i)=>`<div class="top-item"><span class="rank">${i+1}</span><div><strong>${esc(a[0])}</strong><small>Историй: ${a[1].stories} · ❤️ ${a[1].likes}</small></div></div>`).join(''):'<div class="empty">Пока нет авторов.</div>';
+function answer(i){if(i===questions[qi].correct)score++;qi++;showQuestion()}
+const tasks=["Скажи однокласснику комплимент.","Вспомни самый смешной момент в школе.","Расскажи интересный факт о себе.","Назови три вещи, за которые любишь свой класс.","Поделись хорошим воспоминанием.","Придумай название для фильма о вашем классе."];
+function randomTask(){document.getElementById("taskText").textContent=tasks[Math.floor(Math.random()*tasks.length)]}
+function pickPerson(){let p=db.people;if(!p.length)return document.getElementById("randomPerson").textContent="Сначала добавьте учеников.";document.getElementById("randomPerson").textContent="Сегодня выбираем: "+p[Math.floor(Math.random()*p.length)].name+" 🎉"}
+function unlock(){
+ if(document.getElementById("secretCode").value==="UNIVERSE"){
+ document.getElementById("secretContent").style.display="block";
+ document.getElementById("secretResult").textContent="ДОСТУП ОТКРЫТ ✓";
+ }else document.getElementById("secretResult").textContent="Неверный код.";
 }
-function renderAchievements(){
- const mine=stories.filter(s=>(s.author||'').toLowerCase()===(profile.name||'').toLowerCase());
- const achievements=[
-  ['✍️','Первая история',mine.length>=1],
-  ['📚','Пять историй',mine.length>=5],
-  ['❤️','Популярный автор',mine.some(s=>(likes[String(s.id)]?.count||0)>=5)],
-  ['🔥','Десять историй',mine.length>=10]
- ];
- $('achievements').innerHTML=achievements.map(a=>`<div class="top-item"><span style="font-size:23px">${a[0]}</span><div><strong>${a[1]}</strong><small>${a[2]?'✅ Получено':'🔒 Ещё не получено'}</small></div></div>`).join('');
+function exportData(){
+ let blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
+ let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="class-universe-backup.json";a.click();URL.revokeObjectURL(a.href);
 }
-function renderFavorites(){
- const fav=stories.filter(s=>favorites.includes(String(s.id)));
- const el=$('favoriteStories');
- if(!fav.length){el.innerHTML='<div class="empty">Пока нет избранных историй.</div>';return}
- el.innerHTML=fav.map(s=>`<div class="top-item"><div><strong>${esc(s.title)}</strong><small>${esc(s.author||'Анонимно')}</small></div></div>`).join('');
+function resetData(){
+ if(!confirm("ВНИМАНИЕ! Удалить все данные на этом устройстве?"))return;
+ localStorage.removeItem(KEY);db={...defaults};render();modal("Локальные данные удалены.");
 }
-function renderMemory(){
- if(!stories.length){$('memoryOfDay').textContent='Пока воспоминаний нет.';return}
- const index=new Date().getDate()%stories.length;
- const s=stories[index];
- $('memoryOfDay').innerHTML=`<strong>${esc(s.title)}</strong><p>${esc(s.content.slice(0,180))}${s.content.length>180?'...':''}</p><small>Автор: ${esc(s.author||'Анонимно')}</small>`;
-}
-function renderActivity(){
- $('activityFeed').innerHTML=activity.length?activity.map(a=>`<div class="activity-item"><strong>${a.activity_type==='reaction'?'❤️ Реакция':a.activity_type==='story_comments'?'💬 Комментарий':'🔔 Событие'}</strong><p>${esc(a.author||'Участник')}: ${esc(a.content||'')}</p><small>${esc(new Date(a.created_at).toLocaleString('ru-RU'))}</small></div>`).join(''):'<div class="empty">Пока событий нет.</div>';
-}
-function renderMessages(){
- $('chatMessages').innerHTML=messages.length?messages.map(m=>`<div class="chat-message"><strong>${esc(m.author)}</strong><p>${esc(m.content)}</p><small>${esc(new Date(m.created_at).toLocaleString('ru-RU'))}</small>${isAdmin?`<button class="delete" data-delete-message="${esc(m.id)}">Удалить</button>`:''}</div>`).join(''):'<div class="empty">Чат пока пуст. Напиши первым!</div>';
-}
-$('storyForm').addEventListener('submit',async e=>{
- e.preventDefault();
- const btn=$('submitButton');btn.disabled=true;
- const row={title:$('title').value.trim(),author:$('author').value.trim()||'Анонимно',category:$('category').value,content:$('storyContent').value.trim()};
- const {error}=await db.from('stories').insert(row);
- btn.disabled=false;
- if(error){say($('status'),'Ошибка: '+error.message,true);return}
- $('storyForm').reset();$('author').value=profile.name||'';
- say($('status'),'История опубликована! ❤️');
- await loadStories();await loadActivity();
-});
-$('chatForm').addEventListener('submit',async e=>{
- e.preventDefault();
- const btn=$('chatButton');btn.disabled=true;
- const {error}=await db.from('messages').insert({author:$('chatAuthor').value.trim(),content:$('chatText').value.trim()});
- btn.disabled=false;
- if(error){say($('chatStatus'),'Ошибка: '+error.message,true);return}
- $('chatText').value='';say($('chatStatus'),'Сообщение отправлено!');
- await loadMessages();await loadActivity();
-});
-$('stories').addEventListener('click',async e=>{
- const like=e.target.closest('[data-like]');
- const reaction=e.target.closest('[data-reaction]');
- const commentsBtn=e.target.closest('[data-comments]');
- const favorite=e.target.closest('[data-favorite]');
- const del=e.target.closest('[data-delete-story]');
- const delComment=e.target.closest('[data-delete-comment]');
- if(like){
-  const id=like.dataset.like;
-  if(likes[id]?.liked)return;
-  const {error}=await db.from('story_likes').insert({story_id:id,voter_id:voterId});
-  if(error){alert('Не удалось поставить лайк: '+error.message);return}
-  await loadStories();return;
- }
- if(reaction){
-  const id=reaction.dataset.story,r=reaction.dataset.reaction;
-  const existing=(reactions[id]?.[r]?.mine);
-  if(existing){alert('Ты уже поставил эту реакцию.');return}
-  const {error}=await db.from('story_reactions').insert({story_id:id,voter_id:voterId,reaction:r});
-  if(error){alert('Ошибка реакции: '+error.message);return}
-  await loadStories();await loadActivity();return;
- }
- if(commentsBtn){
-  const box=$('comments-'+commentsBtn.dataset.comments);
-  box.style.display=box.style.display==='block'?'none':'block';return;
- }
- if(favorite){
-  const id=favorite.dataset.favorite;
-  favorites.includes(id)?favorites=favorites.filter(x=>x!==id):favorites.push(id);
-  localStorage.setItem('class_favorites',JSON.stringify(favorites));render();return;
- }
- if(del){
-  if(!isAdmin||!confirm('Удалить эту историю?'))return;
-  const {error}=await db.from('stories').delete().eq('id',del.dataset.deleteStory);
-  if(error){alert(error.message);return}
-  await loadStories();return;
- }
- if(delComment){
-  if(!isAdmin||!confirm('Удалить комментарий?'))return;
-  const {error}=await db.from('story_comments').delete().eq('id',delComment.dataset.deleteComment);
-  if(error){alert(error.message);return}
-  await loadComments();render();return;
- }
-});
-$('stories').addEventListener('submit',async e=>{
- const form=e.target.closest('[data-comment-form]');if(!form)return;
- e.preventDefault();
- const data=new FormData(form);
- const {error}=await db.from('story_comments').insert({
-  story_id:form.dataset.commentForm,
-  author:String(data.get('author')).trim(),
-  content:String(data.get('content')).trim()
- });
- if(error){alert('Ошибка комментария: '+error.message);return}
- await loadComments();await loadStories();await loadActivity();
-});
-$('chatMessages').addEventListener('click',async e=>{
- const b=e.target.closest('[data-delete-message]');if(!b||!isAdmin)return;
- if(!confirm('Удалить сообщение?'))return;
- const {error}=await db.from('messages').delete().eq('id',b.dataset.deleteMessage);
- if(error){alert(error.message);return}
- await loadMessages();
-});
-$('search').addEventListener('input',render);
-$('filterCategory').addEventListener('change',render);
-$('sortStories').addEventListener('change',render);
-$('refreshButton').onclick=async()=>{
- await Promise.all([loadStories(),loadMessages(),loadActivity()]);
-};
-$('loginForm').addEventListener('submit',async e=>{
- e.preventDefault();
- const btn=$('loginButton');btn.disabled=true;
- const {data,error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});
- btn.disabled=false;
- if(error){say($('loginStatus'),'Ошибка входа: '+error.message,true);return}
- await checkAdmin(data.session);
- if(!isAdmin){await db.auth.signOut();say($('loginStatus'),'У этого аккаунта нет прав администратора.',true);return}
- say($('loginStatus'),'Вход выполнен!');
-});
-$('logoutButton').onclick=async()=>{
- await db.auth.signOut();isAdmin=false;updateAdminUI();
-};
-db.auth.onAuthStateChange((_event,session)=>{checkAdmin(session)});
-async function start(){
- const {data}=await db.auth.getSession();
- await checkAdmin(data.session);
- await Promise.all([loadStories(),loadMessages(),loadActivity()]);
-}
-start();
-setInterval(async()=>{
- await Promise.all([loadStories(),loadMessages(),loadActivity()]);
-},30000);
+render();
 </script>
 </body>
 </html>
