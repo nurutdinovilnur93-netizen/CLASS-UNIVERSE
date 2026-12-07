@@ -234,7 +234,7 @@ header{align-items:flex-start}
 const SUPABASE_URL = 'https://iluagtxeqfzzobrlpblq.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_IfQ0hxAPFjtJZ1d6RZhxbg_9VCgSejK';
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const db = window.supabase?.createClient(SUPABASE_URL, SUPABASE_KEY);
 const KEY = 'class_universe_complete_v1';
 const defaults = {
  name:'Ученик',bio:'',points:0,posts:[],messages:[],events:[],
