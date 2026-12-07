@@ -1,262 +1,328 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101010">
-<title>CLASS UNIVERSE — Games</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLASS UNIVERSE</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090909;color:#eee;font-family:Arial,sans-serif}
-header{padding:22px 6%;border-bottom:1px solid #292929;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:900;letter-spacing:2px;font-size:20px}
-.logo span{color:#888}
-nav{display:flex;gap:18px;color:#aaa;font-size:13px}
-main{max-width:1150px;margin:auto;padding:35px 20px}
-.hero{padding:35px;background:linear-gradient(120deg,#202020,#101010);border:1px solid #333;border-radius:20px;margin-bottom:30px}
-.hero small{color:#999;letter-spacing:3px}
-.hero h1{font-size:38px;margin:12px 0}
-.hero p{color:#999}
-.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
-.stat{background:#171717;padding:14px 20px;border:1px solid #333;border-radius:12px;min-width:120px}
-.stat strong{display:block;font-size:23px}
-.stat span{font-size:12px;color:#888}
-h2{margin:35px 0 18px}
-.games{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.game{padding:22px;background:#141414;border:1px solid #303030;border-radius:16px;cursor:pointer;transition:.2s}
-.game:hover{transform:translateY(-4px);border-color:#888}
-.game .emoji{font-size:35px}
-.game h3{margin:15px 0 8px}
-.game p{font-size:13px;color:#999;min-height:32px}
-.play{display:inline-block;margin-top:12px;background:#eee;color:#111;padding:9px 15px;border-radius:8px;font-weight:bold;font-size:12px}
-.panel{background:#141414;border:1px solid #303030;border-radius:16px;padding:22px;margin-top:25px}
-button{border:0;border-radius:9px;background:#eee;color:#111;padding:11px 17px;font-weight:bold;cursor:pointer}
-button:hover{background:#bbb}
-input{background:#222;color:white;border:1px solid #444;border-radius:8px;padding:12px;max-width:100%}
-.game-screen{display:none;margin-top:25px}
-.game-screen.active{display:block}
-.game-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.board{display:grid;gap:8px;max-width:380px;margin:25px auto}
-.cell{background:#292929;border:1px solid #444;border-radius:10px;display:grid;place-items:center;font-size:28px;font-weight:bold;min-height:85px;cursor:pointer}
-.cell:hover{background:#383838}
-.game-status{text-align:center;color:#bbb;margin:18px}
-.quiz-option{display:block;width:100%;margin:9px 0;text-align:left;background:#292929;color:#fff}
-.quiz-option:hover{background:#444}
-.snake-wrap{text-align:center}
-canvas{background:#080808;border:1px solid #444;border-radius:10px;max-width:100%}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-width:350px;margin:20px auto}
-.tile{aspect-ratio:1;background:#292929;border-radius:9px;display:grid;place-items:center;font-size:24px;font-weight:bold}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;max-width:350px;margin:20px auto}
-.memory{aspect-ratio:1;background:#292929;border:1px solid #444;border-radius:9px;font-size:27px}
-.memory.open{background:#444}
-#reactionBox{margin:25px auto;max-width:450px;height:180px;border-radius:15px;background:#292929;display:grid;place-items:center;text-align:center;font-size:22px;cursor:pointer;padding:20px}
-.leader{display:flex;justify-content:space-between;padding:13px;border-bottom:1px solid #292929;color:#ccc}
-footer{text-align:center;padding:35px;color:#666;font-size:12px}
-@media(max-width:750px){.games{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:28px}nav{display:none}}
-@media(max-width:420px){.games{grid-template-columns:1fr}.stat{flex:1}}
+body{margin:0;background:#0b0b0b;color:#eee;font-family:Arial,sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+aside{position:fixed;inset:0 auto 0 0;width:220px;background:#111;padding:25px 15px;border-right:1px solid #292929}
+.logo{font-size:21px;font-weight:900;margin:10px 8px 35px}
+.logo span{color:#777}
+nav button{display:block;width:100%;padding:13px;margin:4px 0;background:none;color:#999;border:0;border-radius:9px;text-align:left}
+nav button:hover,nav button.active{background:#292929;color:white}
+main{margin-left:220px;padding:30px;max-width:1500px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+h1{font-size:27px;margin:0}
+.muted{color:#888;font-size:12px}
+section{display:none}
+section.active{display:block}
+.hero,.card,.stat,.game{background:#161616;border:1px solid #303030;border-radius:14px;padding:20px;margin-bottom:14px}
+.hero{padding:35px;background:linear-gradient(120deg,#292929,#111)}
+.hero h2{font-size:30px;margin:0 0 10px}
+.hero p{color:#aaa;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:15px 0}
+.stat strong{display:block;font-size:27px;margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.game{margin:0;transition:.2s}
+.game:hover{transform:translateY(-3px);border-color:#777}
+.game h3{margin:8px 0}
+.btn{background:#eee;color:#111;border:0;border-radius:8px;padding:10px 15px;font-weight:bold}
+.btn.secondary{background:#292929;color:#eee;border:1px solid #444}
+.btn.danger{background:#442222;color:#fff}
+.field{width:100%;padding:12px;background:#0c0c0c;color:white;border:1px solid #333;border-radius:8px;margin:7px 0}
+textarea.field{min-height:90px}
+.post,.message,.task,.rank{background:#171717;border:1px solid #303030;border-radius:10px;padding:15px;margin:10px 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{padding:10px;background:#292929;border-radius:8px;font-size:12px}
+.tic{display:grid;grid-template-columns:repeat(3,80px);gap:6px}
+.tic button{height:80px;background:#292929;color:white;border:1px solid #555;border-radius:8px;font-size:30px}
+.memory{display:grid;grid-template-columns:repeat(4,65px);gap:7px}
+.memory button{height:65px;background:#292929;color:white;border:1px solid #555;border-radius:8px;font-size:22px}
+.progress{height:7px;background:#333;border-radius:10px;overflow:hidden}
+.progress span{display:block;height:100%;background:#eee}
+.toast{position:fixed;bottom:20px;right:20px;background:white;color:black;padding:12px;border-radius:8px}
+.hidden{display:none}
+@media(max-width:750px){
+aside{position:fixed;top:auto;bottom:0;width:100%;height:65px;padding:4px;z-index:5}
+.logo{display:none}nav{display:flex;height:100%;justify-content:space-around}
+nav button{font-size:10px;text-align:center;padding:7px 2px;margin:0}
+main{margin:0;padding:18px 12px 85px}
+.grid{grid-template-columns:repeat(2,1fr)}
+.cards{grid-template-columns:1fr}
+.hero h2{font-size:24px}
+}
 </style>
 </head>
 <body>
-<header>
+<aside>
 <div class="logo">CLASS <span>UNIVERSE</span></div>
-<nav><span>Главная</span><span>Игры</span><span>Рейтинг</span></nav>
-</header>
+<nav id="nav">
+<button class="active" data-page="home">⌂ Главная</button>
+<button data-page="games">🎮 Игры</button>
+<button data-page="rating">🏆 Рейтинг</button>
+<button data-page="tasks">✓ Задания</button>
+<button data-page="feed">▤ Лента</button>
+<button data-page="chat">💬 Чат</button>
+<button data-page="events">📅 События</button>
+<button data-page="profile">👤 Профиль</button>
+<button data-page="tools">⚙ Инструменты</button>
+</nav>
+</aside>
+
 <main>
-<section class="hero">
-<small>CLASS UNIVERSE / ARCADE</small>
-<h1>Игровой центр</h1>
-<p>Играй, устанавливай рекорды и соревнуйся с друзьями.</p>
-<div class="stats">
-<div class="stat"><strong id="totalGames">0</strong><span>Сыграно игр</span></div>
-<div class="stat"><strong id="totalScore">0</strong><span>Всего очков</span></div>
-<div class="stat"><strong id="bestScore">0</strong><span>Лучший результат</span></div>
+<header>
+<div><h1 id="pageTitle">Главная</h1><p class="muted" id="pageSub">История нашего класса</p></div>
+<div id="topUser">👤 Ученик</div>
+</header>
+
+<section id="home" class="active">
+<div class="hero">
+<h2>ОДИН КЛАСС. ОДНА ИСТОРИЯ.</h2>
+<p>Играй, общайся, выполняй задания, набирай очки и создавай воспоминания.</p>
+<button class="btn" onclick="go('games')">Начать играть →</button>
+</div>
+<div class="grid">
+<div class="stat">ТВОИ ОЧКИ<strong id="points">0</strong></div>
+<div class="stat">УРОВЕНЬ<strong id="level">1</strong></div>
+<div class="stat">ПУБЛИКАЦИИ<strong id="postsCount">0</strong></div>
+<div class="stat">ДОСТИЖЕНИЯ<strong id="badgesCount">0</strong></div>
+</div>
+<div class="card">
+<h3>Прогресс уровня</h3>
+<div class="progress"><span id="progress" style="width:0%"></span></div>
+<p class="muted" id="progressText">0 / 100 XP</p>
+</div>
+<div class="cards">
+<div class="game"><h3>🎮 Игровая зона</h3><p class="muted">Мини-игры и рекорды</p><button class="btn secondary" onclick="go('games')">Открыть</button></div>
+<div class="game"><h3>🏆 Рейтинг</h3><p class="muted">Таблица лидеров</p><button class="btn secondary" onclick="go('rating')">Открыть</button></div>
+<div class="game"><h3>💬 Общение</h3><p class="muted">Чат класса</p><button class="btn secondary" onclick="go('chat')">Открыть</button></div>
 </div>
 </section>
 
-<h2>Выбери игру</h2>
-<section class="games">
-<div class="game" onclick="openGame('tic')"><div class="emoji">❌</div><h3>Крестики-нолики</h3><p>Сразись с компьютерным соперником.</p><span class="play">Играть</span></div>
-<div class="game" onclick="openGame('quiz')"><div class="emoji">🧠</div><h3>Викторина</h3><p>Проверь знания и набери максимум.</p><span class="play">Играть</span></div>
-<div class="game" onclick="openGame('snake')"><div class="emoji">🐍</div><h3>Змейка</h3><p>Собирай еду и не врезайся в стены.</p><span class="play">Играть</span></div>
-<div class="game" onclick="openGame('2048')"><div class="emoji">🔢</div><h3>2048</h3><p>Объединяй числа и достигни 2048.</p><span class="play">Играть</span></div>
-<div class="game" onclick="openGame('memory')"><div class="emoji">🃏</div><h3>Найди пару</h3><p>Открывай карточки и запоминай пары.</p><span class="play">Играть</span></div>
-<div class="game" onclick="openGame('reaction')"><div class="emoji">⚡</div><h3>Реакция</h3><p>Проверь, насколько быстро ты реагируешь.</p><span class="play">Играть</span></div>
+<section id="games">
+<div class="hero"><h2>ИГРОВАЯ ЗОНА</h2><p>Играй и зарабатывай очки.</p></div>
+<div class="cards">
+<div class="game"><h3>⭕ Крестики-нолики</h3><p class="muted">Против компьютера</p><button class="btn secondary" onclick="startGame('tic')">Играть</button></div>
+<div class="game"><h3>🧠 Найди пару</h3><p class="muted">Найди одинаковые карточки</p><button class="btn secondary" onclick="startGame('memory')">Играть</button></div>
+<div class="game"><h3>⚡ Реакция</h3><p class="muted">Проверь скорость</p><button class="btn secondary" onclick="startGame('reaction')">Играть</button></div>
+<div class="game"><h3>🔢 Угадай число</h3><p class="muted">Число от 1 до 100</p><button class="btn secondary" onclick="startGame('guess')">Играть</button></div>
+<div class="game"><h3>🧮 Математика</h3><p class="muted">Решай примеры</p><button class="btn secondary" onclick="startGame('math')">Играть</button></div>
+<div class="game"><h3>⌨️ Печатный спринт</h3><p class="muted">Печатай без ошибок</p><button class="btn secondary" onclick="startGame('typing')">Играть</button></div>
+</div>
+<div id="gameArea" class="card hidden"></div>
 </section>
 
-<section class="panel game-screen" id="screen">
-<div class="game-top"><h2 id="gameTitle">Игра</h2><button onclick="closeGame()">Назад</button></div>
-<div id="gameArea"></div>
+<section id="rating">
+<div class="hero"><h2>ТАБЛИЦА ЛИДЕРОВ</h2><p>Твой рейтинг и достижения.</p></div>
+<div id="ratingList"></div>
 </section>
 
-<section class="panel">
-<h2>🏆 Мои достижения</h2>
-<div id="achievements">Пока нет достижений. Начни играть!</div>
+<section id="tasks">
+<div class="hero"><h2>ЗАДАНИЯ</h2><p>Выполняй задания и получай бонусы.</p></div>
+<div id="taskList"></div>
 </section>
 
-<section class="panel">
-<h2>🥇 Мой рейтинг</h2>
-<div id="leaderboard"></div>
+<section id="feed">
+<div class="card">
+<h3>Новая публикация</h3>
+<input id="postTitle" class="field" placeholder="Заголовок" maxlength="70">
+<textarea id="postText" class="field" placeholder="Текст публикации..." maxlength="1200"></textarea>
+<select id="postCategory" class="field">
+<option>Воспоминание</option><option>Смешной случай</option><option>Объявление</option><option>Достижение</option>
+</select>
+<button class="btn" onclick="addPost()">Опубликовать</button>
+</div>
+<div id="postList"></div>
 </section>
+
+<section id="chat">
+<div class="hero"><h2>ЧАТ КЛАССА</h2><p>Общайся с одноклассниками.</p></div>
+<div class="card">
+<textarea id="chatInput" class="field" placeholder="Напиши сообщение..."></textarea>
+<button class="btn" onclick="sendMessage()">Отправить</button>
+</div>
+<div id="chatList"></div>
+</section>
+
+<section id="events">
+<div class="hero"><h2>СОБЫТИЯ</h2><p>Календарь класса.</p></div>
+<div class="card">
+<input id="eventName" class="field" placeholder="Название события">
+<input id="eventDate" class="field" type="date">
+<button class="btn" onclick="addEvent()">Добавить</button>
+</div>
+<div id="eventList"></div>
+</section>
+
+<section id="profile">
+<div class="card">
+<h2 id="profileName">Ученик</h2>
+<label class="muted">Имя</label>
+<input id="nameInput" class="field" maxlength="25">
+<label class="muted">О себе</label>
+<textarea id="bioInput" class="field" maxlength="180"></textarea>
+<button class="btn" onclick="saveProfile()">Сохранить</button>
+</div>
+<h3>Достижения</h3>
+<div class="badges" id="badgeList"></div>
+</section>
+
+<section id="tools">
+<div class="hero"><h2>ИНСТРУМЕНТЫ</h2><p>Дополнительные возможности.</p></div>
+<div class="cards">
+<div class="game">
+<h3>🎲 Случайный выбор</h3>
+<textarea id="namesPool" class="field" placeholder="Имена через запятую"></textarea>
+<button class="btn secondary" onclick="randomName()">Выбрать</button>
+<p id="randomResult"></p>
+</div>
+<div class="game">
+<h3>⏱ Секундомер</h3>
+<h2 id="timerDisplay">00:00.0</h2>
+<button class="btn" onclick="timerStart()">Старт</button>
+<button class="btn secondary" onclick="timerStop()">Стоп</button>
+<button class="btn secondary" onclick="timerReset()">Сброс</button>
+</div>
+<div class="game">
+<h3>📝 Заметки</h3>
+<textarea id="notes" class="field" placeholder="Твои заметки..."></textarea>
+</div>
+<div class="game">
+<h3>🎯 Цель дня</h3>
+<input id="goalInput" class="field" placeholder="Моя цель">
+<button class="btn secondary" onclick="saveGoal()">Сохранить</button>
+<p id="goalDisplay"></p>
+</div>
+<div class="game">
+<h3>📊 Статистика</h3>
+<div id="statsDetails" class="muted"></div>
+</div>
+<div class="game">
+<h3>🧹 Сброс данных</h3>
+<p class="muted">Удалить сохранённый прогресс.</p>
+<button class="btn danger" onclick="resetAll()">Сбросить</button>
+</div>
+</div>
+</section>
+<p class="muted">CLASS UNIVERSE · Данные сохраняются в этом браузере. Онлайн-синхронизация требует подключения базы данных.</p>
 </main>
-<footer>CLASS UNIVERSE © 2026 · Играй честно · Играй вместе</footer>
 
 <script>
-const $=id=>document.getElementById(id);
-let stats=JSON.parse(localStorage.getItem('cuStats')||'{"games":0,"score":0,"best":0}');
-function save(){localStorage.setItem('cuStats',JSON.stringify(stats));renderStats()}
-function finish(points){
-stats.games++;stats.score+=points;stats.best=Math.max(stats.best,points);save();renderAchievements()
+const KEY='class_universe_code_v4';
+const defaults={name:'Ученик',bio:'',points:0,posts:[],messages:[],events:[],done:[],games:0,goal:'',notes:''};
+let data;
+try{data=JSON.parse(localStorage.getItem(KEY))||{...defaults}}catch(e){data={...defaults}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function go(id){
+document.querySelectorAll('main section').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));
+let names={home:'Главная',games:'Игры',rating:'Рейтинг',tasks:'Задания',feed:'Лента',chat:'Чат',events:'События',profile:'Профиль',tools:'Инструменты'};
+document.getElementById('pageTitle').textContent=names[id];
+render();
 }
-function renderStats(){
-$('totalGames').textContent=stats.games;
-$('totalScore').textContent=stats.score;
-$('bestScore').textContent=stats.best;
-$('leaderboard').innerHTML='<div class="leader"><b>Ты</b><b>'+stats.score+' очков</b></div>';
+document.getElementById('nav').onclick=e=>{let b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)};
+function level(){return Math.floor(data.points/100)+1}
+function award(n){data.points+=n;checkTasks();save();alert('+'+n+' очков!')}
+function badgeData(){return[
+['Первый шаг',data.points>=10],['Игрок',data.games>=1],['Автор',data.posts.length>=1],
+['Общительный',data.messages.length>=5],['Сотня',data.points>=100],['Ветеран',data.points>=500],
+['Планировщик',data.events.length>=1]
+]}
+const tasks=[['Сыграй в игру',20,()=>data.games>0],['Создай публикацию',15,()=>data.posts.length>0],['Напиши в чат',10,()=>data.messages.length>0],['Добавь событие',10,()=>data.events.length>0],['Набери 50 очков',25,()=>data.points>=50]];
+function checkTasks(){tasks.forEach((t,i)=>{if(t[2]()&&!data.done.includes(i)){data.done.push(i);data.points+=t[1]}})}
+function render(){
+document.getElementById('topUser').textContent='👤 '+data.name;
+document.getElementById('points').textContent=data.points;
+document.getElementById('level').textContent=level();
+document.getElementById('postsCount').textContent=data.posts.length;
+document.getElementById('badgesCount').textContent=badgeData().filter(x=>x[1]).length;
+document.getElementById('progress').style.width=(data.points%100)+'%';
+document.getElementById('progressText').textContent=(data.points%100)+' / 100 XP';
+document.getElementById('profileName').textContent=data.name;
+document.getElementById('nameInput').value=data.name;
+document.getElementById('bioInput').value=data.bio;
+document.getElementById('notes').value=data.notes;
+document.getElementById('goalInput').value=data.goal;
+document.getElementById('goalDisplay').textContent=data.goal?'Цель: '+data.goal:'';
+document.getElementById('ratingList').innerHTML=`<div class="rank"><b>#1 ${esc(data.name)}</b><span style="float:right">${data.points} XP</span></div><p class="muted">Общий онлайн-рейтинг появится после подключения базы данных.</p>`;
+document.getElementById('taskList').innerHTML=tasks.map((t,i)=>`<div class="task"><b>${data.done.includes(i)?'✓ ':''}${t[0]}</b><span style="float:right">${data.done.includes(i)?'Выполнено':'+'+t[1]+' очков'}</span></div>`).join('');
+document.getElementById('postList').innerHTML=data.posts.length?data.posts.map(p=>`<div class="post"><span class="muted">${esc(p.category)} · ${esc(p.date)}</span><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p><button class="btn secondary" onclick="likePost(${p.id})">♡ ${p.likes}</button> <button class="btn danger" onclick="deletePost(${p.id})">Удалить</button></div>`).join(''):'<div class="card muted">Публикаций пока нет.</div>';
+document.getElementById('chatList').innerHTML=data.messages.map(m=>`<div class="message"><b>${esc(data.name)}</b><span class="muted"> · ${esc(m.date)}</span><p>${esc(m.text)}</p></div>`).join('')||'<div class="card muted">Сообщений пока нет.</div>';
+document.getElementById('eventList').innerHTML=data.events.map((e,i)=>`<div class="task"><b>${esc(e.name)}</b> · ${esc(e.date)} <button class="btn danger" onclick="deleteEvent(${i})">Удалить</button></div>`).join('')||'<div class="card muted">Событий пока нет.</div>';
+document.getElementById('badgeList').innerHTML=badgeData().map(b=>`<div class="badge">${b[1]?'🏅':'🔒'} ${b[0]}</div>`).join('');
+document.getElementById('statsDetails').innerHTML='Очки: '+data.points+'<br>Игр: '+data.games+'<br>Публикаций: '+data.posts.length+'<br>Сообщений: '+data.messages.length;
 }
-function renderAchievements(){
-let a=[];
-if(stats.games>=1)a.push('🎮 Первая игра');
-if(stats.games>=5)a.push('🔥 Игрок');
-if(stats.score>=100)a.push('⭐ Первые 100 очков');
-if(stats.score>=500)a.push('🏆 Мастер');
-$('achievements').textContent=a.join(' · ')||'Пока нет достижений.';
+function addPost(){let title=postTitle.value.trim(),body=postText.value.trim();if(!title||!body)return alert('Заполни заголовок и текст');data.posts.unshift({id:Date.now(),title,body,category:postCategory.value,date:new Date().toLocaleString('ru-RU'),likes:0});postTitle.value='';postText.value='';data.points+=5;checkTasks();save()}
+function likePost(id){let p=data.posts.find(x=>x.id===id);if(p)p.likes++;save()}
+function deletePost(id){if(confirm('Удалить публикацию?')){data.posts=data.posts.filter(x=>x.id!==id);save()}}
+function sendMessage(){let text=chatInput.value.trim();if(!text)return;data.messages.unshift({text,date:new Date().toLocaleString('ru-RU')});chatInput.value='';checkTasks();save()}
+function addEvent(){if(!eventName.value.trim()||!eventDate.value)return alert('Укажи название и дату');data.events.push({name:eventName.value.trim(),date:eventDate.value});eventName.value='';checkTasks();save()}
+function deleteEvent(i){data.events.splice(i,1);save()}
+function saveProfile(){if(!nameInput.value.trim())return alert('Введи имя');data.name=nameInput.value.trim();data.bio=bioInput.value.trim();save();alert('Профиль сохранён')}
+function saveGoal(){data.goal=goalInput.value.trim();save()}
+function randomName(){let a=namesPool.value.split(',').map(x=>x.trim()).filter(Boolean);randomResult.textContent=a.length?'Выбран: '+a[Math.floor(Math.random()*a.length)]:'Введи имена через запятую'}
+notes.addEventListener('input',()=>{data.notes=notes.value;localStorage.setItem(KEY,JSON.stringify(data))});
+function resetAll(){if(confirm('Удалить весь прогресс?')){localStorage.removeItem(KEY);location.reload()}}
+let interval=null,elapsed=0,started=0;
+function timerStart(){if(interval)return;started=Date.now();interval=setInterval(()=>{let t=elapsed+Date.now()-started;timerDisplay.textContent=String(Math.floor(t/60000)).padStart(2,'0')+':'+String(Math.floor(t/1000)%60).padStart(2,'0')+'.'+Math.floor(t/100)%10},100)}
+function timerStop(){if(interval){elapsed+=Date.now()-started;clearInterval(interval);interval=null}}
+function timerReset(){timerStop();elapsed=0;timerDisplay.textContent='00:00.0'}
+let cleanup=null;
+function startGame(type){
+if(cleanup)cleanup();let box=gameArea;box.classList.remove('hidden');
+let title={tic:'Крестики-нолики',memory:'Найди пару',reaction:'Тест реакции',guess:'Угадай число',math:'Математика',typing:'Печатный спринт'}[type];
+box.innerHTML=`<h2>${title}</h2><button class="btn secondary" onclick="closeGame()">Закрыть</button><div id="gameContent"></div>`;
+let c=document.getElementById('gameContent');
+if(type==='tic')ticGame(c);if(type==='memory')memoryGame(c);if(type==='reaction')reactionGame(c);if(type==='guess')guessGame(c);if(type==='math')mathGame(c);if(type==='typing')typingGame(c);
 }
-let current='';
-function openGame(name){
-current=name;$('screen').classList.add('active');
-$('screen').scrollIntoView({behavior:'smooth'});
-const titles={tic:'Крестики-нолики',quiz:'Викторина',snake:'Змейка', '2048':'2048',memory:'Найди пару',reaction:'Проверка реакции'};
-$('gameTitle').textContent=titles[name];
-if(name==='tic')ticGame();
-if(name==='quiz')quizGame();
-if(name==='snake')snakeGame();
-if(name==='2048')game2048();
-if(name==='memory')memoryGame();
-if(name==='reaction')reactionGame();
+function closeGame(){if(cleanup)cleanup();gameArea.classList.add('hidden')}
+function gameWin(n){data.games++;data.points+=n;checkTasks();save();alert('Игра завершена! +'+n+' очков')}
+function ticGame(c){
+let a=Array(9).fill(''),over=false;
+c.innerHTML='<p class="muted">Ты играешь за X.</p><div class="tic" id="ticBoard"></div><p id="ticStatus"></p><button class="btn secondary" onclick="startGame(\\'tic\\')">Заново</button>';
+let board=c.querySelector('#ticBoard'),status=c.querySelector('#ticStatus');
+function won(x){return [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].some(q=>q.every(i=>a[i]===x))}
+function draw(){board.innerHTML=a.map((v,i)=>`<button onclick="window.ticMove(${i})">${v}</button>`).join('')}
+window.ticMove=i=>{if(over||a[i])return;a[i]='X';if(won('X')){over=true;status.textContent='Ты победил!';gameWin(15)}else if(a.every(Boolean)){over=true;status.textContent='Ничья';gameWin(5)}else{let free=a.map((v,i)=>v?null:i).filter(x=>x!==null);a[free[Math.floor(Math.random()*free.length)]]='O';if(won('O')){over=true;status.textContent='Компьютер победил';gameWin(2)}else if(a.every(Boolean)){over=true;status.textContent='Ничья';gameWin(5)}}draw()};
+draw();cleanup=()=>delete window.ticMove;
 }
-function closeGame(){
-$('screen').classList.remove('active');
-$('gameArea').innerHTML='';
-if(snakeTimer)clearInterval(snakeTimer);
-if(reactionTimer)clearTimeout(reactionTimer);
+function memoryGame(c){
+let icons=['🍎','🚀','🎧','⚽','🐱','⭐','🎮','🍕'],a=[...icons,...icons].sort(()=>Math.random()-.5),open=[],done=[],moves=0;
+c.innerHTML='<p class="muted">Найди одинаковые пары.</p><div class="memory" id="memoryBoard"></div><p id="memoryInfo"></p>';
+let b=c.querySelector('#memoryBoard');
+function draw(){b.innerHTML=a.map((v,i)=>`<button onclick="window.memMove(${i})">${open.includes(i)||done.includes(i)?v:'?'}</button>`).join('');c.querySelector('#memoryInfo').textContent='Ходов: '+moves+' · Пар: '+done.length/2+'/8'}
+window.memMove=i=>{if(open.length===2||open.includes(i)||done.includes(i))return;open.push(i);draw();if(open.length===2){moves++;if(a[open[0]]===a[open[1]]){done.push(...open);open=[];draw();if(done.length===16)gameWin(20)}else setTimeout(()=>{open=[];draw()},650)}};
+draw();cleanup=()=>delete window.memMove;
 }
-function ticGame(){
-let b=Array(9).fill(''),over=false;
-$('gameArea').innerHTML='<div class="board" id="ticBoard" style="grid-template-columns:repeat(3,1fr)"></div><div class="game-status" id="ticStatus">Твой ход — X</div><center><button onclick="ticGame()">Заново</button></center>';
-function draw(){
-$('ticBoard').innerHTML=b.map((v,i)=>'<div class="cell" onclick="ticMove('+i+')">'+v+'</div>').join('');
+function reactionGame(c){
+c.innerHTML='<p class="muted">Нажми кнопку, когда она станет белой.</p><button id="react" class="btn secondary" style="width:100%;height:100px">Начать</button><p id="reactInfo"></p>';
+let b=c.querySelector('#react'),info=c.querySelector('#reactInfo'),timeout=null,start=0,ready=false,over=false;
+b.onclick=()=>{if(over)return;if(!ready){if(timeout){clearTimeout(timeout);timeout=null;info.textContent='Слишком рано! Нажми начать заново.';b.textContent='Начать заново';return}b.textContent='Жди...';timeout=setTimeout(()=>{ready=true;start=performance.now();b.textContent='ЖМИ!';b.style.background='#eee';b.style.color='#111'},1000+Math.random()*3000)}else{let ms=Math.round(performance.now()-start);over=true;info.textContent='Твоя реакция: '+ms+' мс';b.textContent=ms+' мс';gameWin(ms<300?20:10)}};
+cleanup=()=>{if(timeout)clearTimeout(timeout)};
 }
-function winner(){
-for(let [a,c,d] of [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]])if(b[a]&&b[a]===b[c]&&b[a]===b[d])return b[a];
-return b.every(Boolean)?'draw':null;
+function guessGame(c){
+let target=Math.floor(Math.random()*100)+1,tries=0;
+c.innerHTML='<p>Число от 1 до 100</p><input class="field" id="guess" type="number"><button class="btn" id="guessBtn">Проверить</button><p id="guessInfo"></p>';
+c.querySelector('#guessBtn').onclick=()=>{let n=Number(c.querySelector('#guess').value),p=c.querySelector('#guessInfo');if(!n||n>100||n<1){p.textContent='Введи число от 1 до 100';return}tries++;if(n===target){p.textContent='Правильно! Попыток: '+tries;gameWin(Math.max(5,25-tries*2))}else p.textContent=n<target?'Больше ↑':'Меньше ↓'};
 }
-window.ticMove=i=>{
-if(over||b[i])return;b[i]='X';draw();
-let w=winner();if(w){end(w);return}
-let empty=b.map((v,i)=>v?null:i).filter(v=>v!==null);
-if(empty.length){let move=empty[Math.floor(Math.random()*empty.length)];b[move]='O';draw()}
-w=winner();if(w)end(w);
-};
-function end(w){over=true;$('ticStatus').textContent=w==='X'?'Ты победил!':w==='O'?'Компьютер победил':'Ничья';finish(w==='X'?30:5)}
-draw();
+function mathGame(c){
+let a=1+Math.floor(Math.random()*20),b=1+Math.floor(Math.random()*20),op=Math.random()>.5?'+':'−',ans=op==='+'?a+b:a-b;
+c.innerHTML=`<h2>${a} ${op} ${b} = ?</h2><input class="field" id="mathAnswer" type="number"><button class="btn" id="mathBtn">Ответить</button><p id="mathInfo"></p>`;
+c.querySelector('#mathBtn').onclick=()=>{if(Number(c.querySelector('#mathAnswer').value)===ans){c.querySelector('#mathInfo').textContent='Правильно!';gameWin(10)}else c.querySelector('#mathInfo').textContent='Неверно. Ответ: '+ans};
 }
-const questions=[
-['Сколько будет 7 × 8?',['54','56','64'],1],
-['Столица Казахстана?',['Алматы','Астана','Шымкент'],1],
-['Сколько дней в неделе?',['5','6','7'],2],
-['Какой океан самый большой?',['Тихий','Индийский','Атлантический'],0],
-['Сколько сторон у шестиугольника?',['5','6','8'],1],
-['Как называется красная планета?',['Венера','Марс','Юпитер'],1],
-['Сколько минут в часе?',['60','100','30'],0]
-];
-function quizGame(){
-let q=questions.sort(()=>Math.random()-.5).slice(0,5),i=0,score=0;
-function show(){
-if(i>=q.length){$('gameArea').innerHTML='<h2>Результат: '+score+' / 5</h2><button onclick="openGame(\'quiz\')">Ещё раз</button>';finish(score*20);return}
-let x=q[i];
-$('gameArea').innerHTML='<div class="game-status">Вопрос '+(i+1)+' из 5</div><h3>'+x[0]+'</h3>'+x[1].map((v,j)=>'<button class="quiz-option" onclick="answerQuiz('+j+')">'+v+'</button>').join('');
+function typingGame(c){
+let phrase='Наша дружба делает школьные дни ярче',won=false;
+c.innerHTML=`<p>Перепечатай предложение:</p><h3>${phrase}</h3><textarea class="field" id="typingInput"></textarea><p id="typingInfo"></p>`;
+c.querySelector('#typingInput').oninput=e=>{if(e.target.value===phrase&&!won){won=true;c.querySelector('#typingInfo').textContent='Отлично!';gameWin(15)}else c.querySelector('#typingInfo').textContent=e.target.value.length+'/'+phrase.length};
 }
-window.answerQuiz=n=>{if(n===q[i][2])score++;i++;show()};
-show();
-}
-let snakeTimer=null;
-function snakeGame(){
-$('gameArea').innerHTML='<div class="snake-wrap"><p>Очки: <b id="snakeScore">0</b></p><canvas id="snakeCanvas" width="320" height="320"></canvas><p>Управление: стрелки или WASD</p><button onclick="snakeGame()">Заново</button></div>';
-let c=$('snakeCanvas'),ctx=c.getContext('2d'),size=16,s=[{x:10,y:10}],d={x:1,y:0},food={x:5,y:5},score=0,dead=false;
-if(snakeTimer)clearInterval(snakeTimer);
-function draw(){
-ctx.fillStyle='#080808';ctx.fillRect(0,0,320,320);
-ctx.fillStyle='#eee';s.forEach(p=>ctx.fillRect(p.x*size,p.y*size,14,14));
-ctx.fillStyle='#999';ctx.fillRect(food.x*size,food.y*size,14,14);
-}
-function tick(){
-if(dead)return;
-let h={x:s[0].x+d.x,y:s[0].y+d.y};
-if(h.x<0||h.y<0||h.x>=20||h.y>=20||s.some(p=>p.x===h.x&&p.y===h.y)){dead=true;clearInterval(snakeTimer);$('gameArea').insertAdjacentHTML('beforeend','<h3>Игра окончена!</h3><button onclick="snakeGame()">Заново</button>');finish(score*5);return}
-s.unshift(h);
-if(h.x===food.x&&h.y===food.y){score++;$('snakeScore').textContent=score;food={x:Math.floor(Math.random()*20),y:Math.floor(Math.random()*20)}}
-else s.pop();draw();
-}
-snakeTimer=setInterval(tick,130);draw();
-window.snakeDirection=key=>{
-let m={ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]}[key];
-if(m&&!(m[0]===-d.x&&m[1]===-d.y))d={x:m[0],y:m[1]};
-};
-}
-document.addEventListener('keydown',e=>{
-if(current==='snake'&&window.snakeDirection)window.snakeDirection(e.key);
-if(current==='2048'&&window.move2048)window.move2048(e.key);
-});
-function game2048(){
-let board=Array(16).fill(0),score=0;
-function add(){let e=board.map((v,i)=>v?null:i).filter(v=>v!==null);if(e.length)board[e[Math.floor(Math.random()*e.length)]]=Math.random()<.9?2:4}
-add();add();
-$('gameArea').innerHTML='<p class="game-status">Очки: <b id="s2048">0</b> · Используй стрелки</p><div class="tiles" id="tiles"></div><center><button onclick="game2048()">Заново</button></center>';
-function draw(){$('tiles').innerHTML=board.map(v=>'<div class="tile">'+(v||'')+'</div>').join('')}
-window.move2048=key=>{
-let dir={ArrowLeft:0,ArrowRight:1,ArrowUp:2,ArrowDown:3}[key];if(dir===undefined)return;
-let old=board.join(',');
-for(let n=0;n<4;n++){
-let ids=Array.from({length:4},(_,i)=>dir===0?n*4+i:dir===1?n*4+3-i:dir===2?i*4+n:(3-i)*4+n);
-let vals=ids.map(i=>board[i]).filter(Boolean),out=[];
-for(let j=0;j<vals.length;j++){if(vals[j]===vals[j+1]){out.push(vals[j]*2);score+=vals[j]*2;j++}else out.push(vals[j])}
-while(out.length<4)out.push(0);ids.forEach((id,j)=>board[id]=out[j]);
-}
-if(old!==board.join(',')){add();draw();$('s2048').textContent=score}
-};
-draw();
-}
-function memoryGame(){
-let symbols=['🍎','🚀','🎮','⭐','⚽','🎧','🔥','🐱'],cards=[...symbols,...symbols].sort(()=>Math.random()-.5),opened=[],matched=0,moves=0,lock=false;
-$('gameArea').innerHTML='<p class="game-status" id="memStatus">Найди все пары</p><div class="cards" id="memCards"></div>';
-function draw(){$('memCards').innerHTML=cards.map((v,i)=>'<button class="memory '+(opened.includes(i)||cards[i]===null?'open':'')+'" onclick="flipMemory('+i+')">'+(cards[i]===null||opened.includes(i)?v:'?')+'</button>').join('')}
-window.flipMemory=i=>{
-if(lock||opened.includes(i)||cards[i]===null)return;
-opened.push(i);draw();
-if(opened.length===2){moves++;lock=true;
-if(cards[opened[0]]===cards[opened[1]]){cards[opened[0]]=null;cards[opened[1]]=null;matched+=2;opened=[];lock=false;if(matched===16){$('memStatus').textContent='Победа! Ходов: '+moves;finish(Math.max(10,100-moves*3))}else draw()}
-else setTimeout(()=>{opened=[];lock=false;draw()},700);
-}
-};
-draw();
-}
-let reactionTimer=null;
-function reactionGame(){
-let state='ready',start=0;
-$('gameArea').innerHTML='<div id="reactionBox">Нажми «Старт» и жди зелёного сигнала</div><center><button id="reactionStart">Старт</button><p id="reactionResult"></p></center>';
-let box=$('reactionBox');
-$('reactionStart').onclick=()=>{
-if(reactionTimer)clearTimeout(reactionTimer);
-state='wait';box.style.background='#7a2424';box.textContent='Жди сигнала...';
-reactionTimer=setTimeout(()=>{state='go';start=performance.now();box.style.background='#276b42';box.textContent='ЖМИ!'},1000+Math.random()*3000);
-};
-box.onclick=()=>{
-if(state==='wait'){clearTimeout(reactionTimer);state='ready';box.textContent='Слишком рано!';box.style.background='#292929'}
-else if(state==='go'){let ms=Math.round(performance.now()-start);state='done';box.textContent=ms+' мс';box.style.background='#292929';$('reactionResult').textContent=ms<250?'Отличная реакция!':'Попробуй ещё раз';finish(Math.max(5,Math.round(500/ms*20)))}
-};
-}
-renderStats();renderAchievements();
+render();
 </script>
 </body>
 </html>
