@@ -1,60 +1,68 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0b">
 <title>CLASS UNIVERSE</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0b0b0b;color:#eee;font-family:Arial,sans-serif}
-button,input,textarea{font:inherit}
+button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-aside{position:fixed;inset:0 auto 0 0;width:220px;background:#111;padding:25px 15px;border-right:1px solid #292929}
-.logo{font-size:21px;font-weight:900;margin:10px 8px 35px}
+aside{position:fixed;inset:0 auto 0 0;width:220px;background:#111;border-right:1px solid #292929;padding:22px 14px;z-index:5}
+.logo{font-size:21px;font-weight:900;margin:10px 8px 30px}
 .logo span{color:#777}
-nav button{display:block;width:100%;padding:13px;margin:4px 0;background:none;color:#999;border:0;border-radius:9px;text-align:left}
+nav button{display:block;width:100%;padding:12px;margin:4px 0;background:none;color:#999;border:0;border-radius:9px;text-align:left}
 nav button:hover,nav button.active{background:#292929;color:white}
-main{margin-left:220px;padding:30px;max-width:1500px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+main{margin-left:220px;padding:28px;max-width:1500px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;gap:10px}
 h1{font-size:27px;margin:0}
+h2,h3{margin-top:0}
 .muted{color:#888;font-size:12px}
 section{display:none}
 section.active{display:block}
 .hero,.card,.stat,.game{background:#161616;border:1px solid #303030;border-radius:14px;padding:20px;margin-bottom:14px}
-.hero{padding:35px;background:linear-gradient(120deg,#292929,#111)}
-.hero h2{font-size:30px;margin:0 0 10px}
+.hero{padding:32px;background:linear-gradient(120deg,#292929,#111)}
+.hero h2{font-size:29px;margin:0 0 10px}
 .hero p{color:#aaa;line-height:1.5}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:15px 0}
 .stat strong{display:block;font-size:27px;margin-top:10px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .game{margin:0;transition:.2s}
-.game:hover{transform:translateY(-3px);border-color:#777}
+.game:hover{transform:translateY(-2px);border-color:#777}
 .game h3{margin:8px 0}
 .btn{background:#eee;color:#111;border:0;border-radius:8px;padding:10px 15px;font-weight:bold}
+.btn:hover{opacity:.85}
 .btn.secondary{background:#292929;color:#eee;border:1px solid #444}
-.btn.danger{background:#442222;color:#fff}
+.btn.danger{background:#542626;color:white}
 .field{width:100%;padding:12px;background:#0c0c0c;color:white;border:1px solid #333;border-radius:8px;margin:7px 0}
-textarea.field{min-height:90px}
+textarea.field{min-height:90px;resize:vertical}
 .post,.message,.task,.rank{background:#171717;border:1px solid #303030;border-radius:10px;padding:15px;margin:10px 0}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .badges{display:flex;gap:8px;flex-wrap:wrap}
 .badge{padding:10px;background:#292929;border-radius:8px;font-size:12px}
-.tic{display:grid;grid-template-columns:repeat(3,80px);gap:6px}
-.tic button{height:80px;background:#292929;color:white;border:1px solid #555;border-radius:8px;font-size:30px}
+.tic{display:grid;grid-template-columns:repeat(3,75px);gap:6px}
+.tic button,.memory button{height:70px;background:#292929;color:white;border:1px solid #555;border-radius:8px;font-size:25px}
 .memory{display:grid;grid-template-columns:repeat(4,65px);gap:7px}
-.memory button{height:65px;background:#292929;color:white;border:1px solid #555;border-radius:8px;font-size:22px}
+.memory button{height:65px}
 .progress{height:7px;background:#333;border-radius:10px;overflow:hidden}
 .progress span{display:block;height:100%;background:#eee}
-.toast{position:fixed;bottom:20px;right:20px;background:white;color:black;padding:12px;border-radius:8px}
-.hidden{display:none}
+.status{font-size:12px;color:#aaa;margin-top:8px}
+.online{color:#aaa}
+.hidden{display:none!important}
+hr{border:0;border-top:1px solid #333;margin:18px 0}
 @media(max-width:750px){
-aside{position:fixed;top:auto;bottom:0;width:100%;height:65px;padding:4px;z-index:5}
-.logo{display:none}nav{display:flex;height:100%;justify-content:space-around}
-nav button{font-size:10px;text-align:center;padding:7px 2px;margin:0}
+aside{top:auto;bottom:0;width:100%;height:65px;padding:4px;z-index:5}
+.logo{display:none}
+nav{display:flex;height:100%;justify-content:space-around;overflow-x:auto}
+nav button{font-size:10px;text-align:center;padding:7px 3px;margin:0;min-width:55px}
 main{margin:0;padding:18px 12px 85px}
 .grid{grid-template-columns:repeat(2,1fr)}
 .cards{grid-template-columns:1fr}
-.hero h2{font-size:24px}
+.hero h2{font-size:23px}
+header{align-items:flex-start}
 }
 </style>
 </head>
@@ -76,7 +84,10 @@ main{margin:0;padding:18px 12px 85px}
 
 <main>
 <header>
-<div><h1 id="pageTitle">Главная</h1><p class="muted" id="pageSub">История нашего класса</p></div>
+<div>
+<h1 id="pageTitle">Главная</h1>
+<p class="muted" id="pageSub">Один класс. Одна история.</p>
+</div>
 <div id="topUser">👤 Ученик</div>
 </header>
 
@@ -99,8 +110,8 @@ main{margin:0;padding:18px 12px 85px}
 </div>
 <div class="cards">
 <div class="game"><h3>🎮 Игровая зона</h3><p class="muted">Мини-игры и рекорды</p><button class="btn secondary" onclick="go('games')">Открыть</button></div>
-<div class="game"><h3>🏆 Рейтинг</h3><p class="muted">Таблица лидеров</p><button class="btn secondary" onclick="go('rating')">Открыть</button></div>
-<div class="game"><h3>💬 Общение</h3><p class="muted">Чат класса</p><button class="btn secondary" onclick="go('chat')">Открыть</button></div>
+<div class="game"><h3>🏆 Рейтинг</h3><p class="muted">Таблица лидеров класса</p><button class="btn secondary" onclick="go('rating')">Открыть</button></div>
+<div class="game"><h3>💬 Общение</h3><p class="muted">Общий чат класса</p><button class="btn secondary" onclick="go('chat')">Открыть</button></div>
 </div>
 </section>
 
@@ -118,7 +129,8 @@ main{margin:0;padding:18px 12px 85px}
 </section>
 
 <section id="rating">
-<div class="hero"><h2>ТАБЛИЦА ЛИДЕРОВ</h2><p>Твой рейтинг и достижения.</p></div>
+<div class="hero"><h2>ТАБЛИЦА ЛИДЕРОВ</h2><p>Общий рейтинг учеников.</p></div>
+<button class="btn secondary" onclick="loadRating()">↻ Обновить рейтинг</button>
 <div id="ratingList"></div>
 </section>
 
@@ -137,15 +149,17 @@ main{margin:0;padding:18px 12px 85px}
 </select>
 <button class="btn" onclick="addPost()">Опубликовать</button>
 </div>
+<button class="btn secondary" onclick="loadPosts()">↻ Обновить ленту</button>
 <div id="postList"></div>
 </section>
 
 <section id="chat">
 <div class="hero"><h2>ЧАТ КЛАССА</h2><p>Общайся с одноклассниками.</p></div>
 <div class="card">
-<textarea id="chatInput" class="field" placeholder="Напиши сообщение..."></textarea>
+<textarea id="chatInput" class="field" placeholder="Напиши сообщение..." maxlength="500"></textarea>
 <button class="btn" onclick="sendMessage()">Отправить</button>
 </div>
+<button class="btn secondary" onclick="loadMessages()">↻ Обновить чат</button>
 <div id="chatList"></div>
 </section>
 
@@ -166,7 +180,7 @@ main{margin:0;padding:18px 12px 85px}
 <input id="nameInput" class="field" maxlength="25">
 <label class="muted">О себе</label>
 <textarea id="bioInput" class="field" maxlength="180"></textarea>
-<button class="btn" onclick="saveProfile()">Сохранить</button>
+<button class="btn" onclick="saveProfile()">Сохранить профиль</button>
 </div>
 <h3>Достижения</h3>
 <div class="badges" id="badgeList"></div>
@@ -204,127 +218,437 @@ main{margin:0;padding:18px 12px 85px}
 </div>
 <div class="game">
 <h3>🧹 Сброс данных</h3>
-<p class="muted">Удалить сохранённый прогресс.</p>
+<p class="muted">Удалить локальный прогресс.</p>
 <button class="btn danger" onclick="resetAll()">Сбросить</button>
 </div>
 </div>
 </section>
-<p class="muted">CLASS UNIVERSE · Данные сохраняются в этом браузере. Онлайн-синхронизация требует подключения базы данных.</p>
+
+<p class="status" id="cloudStatus">Подключение к базе данных...</p>
+<p class="muted">CLASS UNIVERSE · Личные настройки сохраняются в этом браузере.</p>
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const KEY='class_universe_code_v4';
-const defaults={name:'Ученик',bio:'',points:0,posts:[],messages:[],events:[],done:[],games:0,goal:'',notes:''};
+/* НАСТРОЙКИ SUPABASE */
+const SUPABASE_URL = 'https://iluagtxeqfzzobrlpblq.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_IfQ0hxAPFjtJZ1d6RZhxbg_9VCgSejK';
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const KEY = 'class_universe_complete_v1';
+const defaults = {
+ name:'Ученик',bio:'',points:0,posts:[],messages:[],events:[],
+ done:[],games:0,goal:'',notes:''
+};
 let data;
-try{data=JSON.parse(localStorage.getItem(KEY))||{...defaults}}catch(e){data={...defaults}}
-function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function go(id){
-document.querySelectorAll('main section').forEach(x=>x.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));
-let names={home:'Главная',games:'Игры',rating:'Рейтинг',tasks:'Задания',feed:'Лента',chat:'Чат',events:'События',profile:'Профиль',tools:'Инструменты'};
-document.getElementById('pageTitle').textContent=names[id];
-render();
+try {
+ data = {...defaults,...JSON.parse(localStorage.getItem(KEY) || '{}')};
+} catch(e) {
+ data = {...defaults};
 }
-document.getElementById('nav').onclick=e=>{let b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)};
+let cloudReady = false;
+let cleanup = null;
+let interval = null, elapsed = 0, started = 0;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+
+function status(msg){$('cloudStatus').textContent=msg}
+function saveLocal(){
+ localStorage.setItem(KEY,JSON.stringify(data));
+ render();
+}
 function level(){return Math.floor(data.points/100)+1}
-function award(n){data.points+=n;checkTasks();save();alert('+'+n+' очков!')}
-function badgeData(){return[
-['Первый шаг',data.points>=10],['Игрок',data.games>=1],['Автор',data.posts.length>=1],
-['Общительный',data.messages.length>=5],['Сотня',data.points>=100],['Ветеран',data.points>=500],
-['Планировщик',data.events.length>=1]
-]}
-const tasks=[['Сыграй в игру',20,()=>data.games>0],['Создай публикацию',15,()=>data.posts.length>0],['Напиши в чат',10,()=>data.messages.length>0],['Добавь событие',10,()=>data.events.length>0],['Набери 50 очков',25,()=>data.points>=50]];
-function checkTasks(){tasks.forEach((t,i)=>{if(t[2]()&&!data.done.includes(i)){data.done.push(i);data.points+=t[1]}})}
+function badges(){
+ return [
+ ['Первый шаг',data.points>=10],
+ ['Игрок',data.games>=1],
+ ['Автор',Number($('postsCount').textContent)>=1],
+ ['Общительный',data.messages.length>=5],
+ ['Сотня',data.points>=100],
+ ['Ветеран',data.points>=500],
+ ['Планировщик',data.events.length>=1]
+ ];
+}
+const tasks=[
+ ['Сыграй в игру',20,()=>data.games>0],
+ ['Создай публикацию',15,()=>Number($('postsCount').textContent)>0],
+ ['Напиши в чат',10,()=>data.messages.length>0],
+ ['Добавь событие',10,()=>data.events.length>0],
+ ['Набери 50 очков',25,()=>data.points>=50]
+];
+function checkTasks(){
+ tasks.forEach((t,i)=>{
+  if(t[2]()&&!data.done.includes(i)){
+   data.done.push(i);
+   data.points+=t[1];
+  }
+ });
+}
+async function syncPlayer(){
+ const username=data.name.trim() || 'Ученик';
+ try{
+  const {data:old,error}=await db.from('cu_public_players')
+   .select('username,points').eq('username',username).maybeSingle();
+  if(error)throw error;
+  if(old){
+   data.points=Math.max(data.points,Number(old.points)||0);
+  }
+  const {error:upError}=await db.from('cu_public_players').upsert({
+   username,points:data.points
+  },{onConflict:'username'});
+  if(upError)throw upError;
+  localStorage.setItem(KEY,JSON.stringify(data));
+  render();
+  status('● Supabase подключён · рейтинг синхронизирован');
+ }catch(e){
+  console.error(e);
+  status('Ошибка рейтинга: '+e.message);
+ }
+}
+async function addCloudPoints(){
+ try{
+  const username=data.name.trim()||'Ученик';
+  const {data:old,error}=await db.from('cu_public_players')
+   .select('points').eq('username',username).maybeSingle();
+  if(error)throw error;
+  const total=Math.max(data.points,Number(old?.points)||0);
+  const {error:upError}=await db.from('cu_public_players').upsert({
+   username,points:total
+  },{onConflict:'username'});
+  if(upError)throw upError;
+ }catch(e){console.error(e);status('Не удалось обновить очки: '+e.message)}
+}
+function award(n){
+ data.points+=n;
+ checkTasks();
+ saveLocal();
+ addCloudPoints();
+ alert('+'+n+' очков!');
+}
+function go(id){
+ document.querySelectorAll('main section').forEach(x=>x.classList.remove('active'));
+ $(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));
+ const names={home:'Главная',games:'Игры',rating:'Рейтинг',tasks:'Задания',feed:'Лента',chat:'Чат',events:'События',profile:'Профиль',tools:'Инструменты'};
+ $('pageTitle').textContent=names[id];
+ render();
+ if(id==='feed')loadPosts();
+ if(id==='chat')loadMessages();
+ if(id==='rating')loadRating();
+}
+$('nav').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-page]');
+ if(b)go(b.dataset.page);
+});
+
 function render(){
-document.getElementById('topUser').textContent='👤 '+data.name;
-document.getElementById('points').textContent=data.points;
-document.getElementById('level').textContent=level();
-document.getElementById('postsCount').textContent=data.posts.length;
-document.getElementById('badgesCount').textContent=badgeData().filter(x=>x[1]).length;
-document.getElementById('progress').style.width=(data.points%100)+'%';
-document.getElementById('progressText').textContent=(data.points%100)+' / 100 XP';
-document.getElementById('profileName').textContent=data.name;
-document.getElementById('nameInput').value=data.name;
-document.getElementById('bioInput').value=data.bio;
-document.getElementById('notes').value=data.notes;
-document.getElementById('goalInput').value=data.goal;
-document.getElementById('goalDisplay').textContent=data.goal?'Цель: '+data.goal:'';
-document.getElementById('ratingList').innerHTML=`<div class="rank"><b>#1 ${esc(data.name)}</b><span style="float:right">${data.points} XP</span></div><p class="muted">Общий онлайн-рейтинг появится после подключения базы данных.</p>`;
-document.getElementById('taskList').innerHTML=tasks.map((t,i)=>`<div class="task"><b>${data.done.includes(i)?'✓ ':''}${t[0]}</b><span style="float:right">${data.done.includes(i)?'Выполнено':'+'+t[1]+' очков'}</span></div>`).join('');
-document.getElementById('postList').innerHTML=data.posts.length?data.posts.map(p=>`<div class="post"><span class="muted">${esc(p.category)} · ${esc(p.date)}</span><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p><button class="btn secondary" onclick="likePost(${p.id})">♡ ${p.likes}</button> <button class="btn danger" onclick="deletePost(${p.id})">Удалить</button></div>`).join(''):'<div class="card muted">Публикаций пока нет.</div>';
-document.getElementById('chatList').innerHTML=data.messages.map(m=>`<div class="message"><b>${esc(data.name)}</b><span class="muted"> · ${esc(m.date)}</span><p>${esc(m.text)}</p></div>`).join('')||'<div class="card muted">Сообщений пока нет.</div>';
-document.getElementById('eventList').innerHTML=data.events.map((e,i)=>`<div class="task"><b>${esc(e.name)}</b> · ${esc(e.date)} <button class="btn danger" onclick="deleteEvent(${i})">Удалить</button></div>`).join('')||'<div class="card muted">Событий пока нет.</div>';
-document.getElementById('badgeList').innerHTML=badgeData().map(b=>`<div class="badge">${b[1]?'🏅':'🔒'} ${b[0]}</div>`).join('');
-document.getElementById('statsDetails').innerHTML='Очки: '+data.points+'<br>Игр: '+data.games+'<br>Публикаций: '+data.posts.length+'<br>Сообщений: '+data.messages.length;
+ $('topUser').textContent='👤 '+data.name;
+ $('points').textContent=data.points;
+ $('level').textContent=level();
+ $('progress').style.width=(data.points%100)+'%';
+ $('progressText').textContent=(data.points%100)+' / 100 XP';
+ $('profileName').textContent=data.name;
+ $('nameInput').value=data.name;
+ $('bioInput').value=data.bio;
+ $('notes').value=data.notes;
+ $('goalInput').value=data.goal;
+ $('goalDisplay').textContent=data.goal?'Цель: '+data.goal:'';
+ $('badgesCount').textContent=badges().filter(x=>x[1]).length;
+ $('badgeList').innerHTML=badges().map(b=>`<div class="badge">${b[1]?'🏅':'🔒'} ${esc(b[0])}</div>`).join('');
+ $('taskList').innerHTML=tasks.map((t,i)=>`<div class="task"><b>${data.done.includes(i)?'✓ ':''}${esc(t[0])}</b><span style="float:right">${data.done.includes(i)?'Выполнено':'+'+t[1]+' очков'}</span></div>`).join('');
+ $('statsDetails').innerHTML='Очки: '+data.points+'<br>Уровень: '+level()+'<br>Игр: '+data.games+'<br>Событий: '+data.events.length;
+ renderEvents();
 }
-function addPost(){let title=postTitle.value.trim(),body=postText.value.trim();if(!title||!body)return alert('Заполни заголовок и текст');data.posts.unshift({id:Date.now(),title,body,category:postCategory.value,date:new Date().toLocaleString('ru-RU'),likes:0});postTitle.value='';postText.value='';data.points+=5;checkTasks();save()}
-function likePost(id){let p=data.posts.find(x=>x.id===id);if(p)p.likes++;save()}
-function deletePost(id){if(confirm('Удалить публикацию?')){data.posts=data.posts.filter(x=>x.id!==id);save()}}
-function sendMessage(){let text=chatInput.value.trim();if(!text)return;data.messages.unshift({text,date:new Date().toLocaleString('ru-RU')});chatInput.value='';checkTasks();save()}
-function addEvent(){if(!eventName.value.trim()||!eventDate.value)return alert('Укажи название и дату');data.events.push({name:eventName.value.trim(),date:eventDate.value});eventName.value='';checkTasks();save()}
-function deleteEvent(i){data.events.splice(i,1);save()}
-function saveProfile(){if(!nameInput.value.trim())return alert('Введи имя');data.name=nameInput.value.trim();data.bio=bioInput.value.trim();save();alert('Профиль сохранён')}
-function saveGoal(){data.goal=goalInput.value.trim();save()}
-function randomName(){let a=namesPool.value.split(',').map(x=>x.trim()).filter(Boolean);randomResult.textContent=a.length?'Выбран: '+a[Math.floor(Math.random()*a.length)]:'Введи имена через запятую'}
-notes.addEventListener('input',()=>{data.notes=notes.value;localStorage.setItem(KEY,JSON.stringify(data))});
-function resetAll(){if(confirm('Удалить весь прогресс?')){localStorage.removeItem(KEY);location.reload()}}
-let interval=null,elapsed=0,started=0;
-function timerStart(){if(interval)return;started=Date.now();interval=setInterval(()=>{let t=elapsed+Date.now()-started;timerDisplay.textContent=String(Math.floor(t/60000)).padStart(2,'0')+':'+String(Math.floor(t/1000)%60).padStart(2,'0')+'.'+Math.floor(t/100)%10},100)}
-function timerStop(){if(interval){elapsed+=Date.now()-started;clearInterval(interval);interval=null}}
-function timerReset(){timerStop();elapsed=0;timerDisplay.textContent='00:00.0'}
-let cleanup=null;
+function renderEvents(){
+ $('eventList').innerHTML=data.events.map((e,i)=>`<div class="task"><b>${esc(e.name)}</b> · ${esc(e.date)} <button class="btn danger" onclick="deleteEvent(${i})">Удалить</button></div>`).join('')||'<div class="card muted">Событий пока нет.</div>';
+}
+function saveProfile(){
+ const name=$('nameInput').value.trim();
+ if(!name)return alert('Введи имя');
+ data.name=name;
+ data.bio=$('bioInput').value.trim();
+ saveLocal();
+ syncPlayer();
+ alert('Профиль сохранён');
+}
+function saveGoal(){data.goal=$('goalInput').value.trim();saveLocal()}
+$('notes').addEventListener('input',()=>{
+ data.notes=$('notes').value;
+ localStorage.setItem(KEY,JSON.stringify(data));
+});
+function randomName(){
+ const a=$('namesPool').value.split(',').map(x=>x.trim()).filter(Boolean);
+ $('randomResult').textContent=a.length?'Выбран: '+a[Math.floor(Math.random()*a.length)]:'Введи имена через запятую';
+}
+function resetAll(){
+ if(confirm('Удалить локальный прогресс? Онлайн-публикации и сообщения не удалятся.')){
+  localStorage.removeItem(KEY);
+  location.reload();
+ }
+}
+
+/* ОНЛАЙН-ЛЕНТА */
+async function loadPosts(){
+ $('postList').innerHTML='<p class="muted">Загружаем публикации...</p>';
+ try{
+  const {data:posts,error}=await db.from('cu_public_posts')
+   .select('*').order('created_at',{ascending:false}).limit(100);
+  if(error)throw error;
+  $('postsCount').textContent=posts.length;
+  $('postList').innerHTML=posts.map(p=>`
+   <div class="post">
+    <span class="muted">${esc(p.category)} · ${new Date(p.created_at).toLocaleString('ru-RU')}</span>
+    <h3>${esc(p.title)}</h3>
+    <p>${esc(p.content)}</p>
+    <div class="row">
+     <b>👤 ${esc(p.author)}</b>
+     <button class="btn secondary" onclick="likePost('${p.id}',${Number(p.likes)||0})">♡ ${Number(p.likes)||0}</button>
+    </div>
+   </div>`).join('')||'<div class="card muted">Публикаций пока нет.</div>';
+ }catch(e){
+  console.error(e);
+  $('postList').innerHTML='<div class="card">Не удалось загрузить ленту: '+esc(e.message)+'</div>';
+ }
+}
+async function addPost(){
+ const title=$('postTitle').value.trim();
+ const content=$('postText').value.trim();
+ const category=$('postCategory').value;
+ if(!title||!content)return alert('Заполни заголовок и текст');
+ try{
+  const {error}=await db.from('cu_public_posts').insert({
+   author:data.name,title,content,category,likes:0
+  });
+  if(error)throw error;
+  $('postTitle').value='';
+  $('postText').value='';
+  data.points+=5;checkTasks();saveLocal();addCloudPoints();
+  await loadPosts();
+  alert('Публикация добавлена!');
+ }catch(e){alert('Ошибка публикации: '+e.message)}
+}
+async function likePost(id,likes){
+ try{
+  const {error}=await db.from('cu_public_posts').update({likes:likes+1}).eq('id',id);
+  if(error)throw error;
+  loadPosts();
+ }catch(e){alert('Не удалось поставить лайк: '+e.message)}
+}
+
+/* ОБЩИЙ ЧАТ */
+async function loadMessages(){
+ $('chatList').innerHTML='<p class="muted">Загружаем сообщения...</p>';
+ try{
+  const {data:messages,error}=await db.from('cu_public_messages')
+   .select('*').order('created_at',{ascending:false}).limit(100);
+  if(error)throw error;
+  $('chatList').innerHTML=messages.map(m=>`
+   <div class="message">
+    <b>${esc(m.author)}</b>
+    <span class="muted"> · ${new Date(m.created_at).toLocaleString('ru-RU')}</span>
+    <p>${esc(m.content)}</p>
+   </div>`).join('')||'<div class="card muted">Сообщений пока нет.</div>';
+ }catch(e){
+  console.error(e);
+  $('chatList').innerHTML='<div class="card">Ошибка загрузки чата: '+esc(e.message)+'</div>';
+ }
+}
+async function sendMessage(){
+ const content=$('chatInput').value.trim();
+ if(!content)return;
+ try{
+  const {error}=await db.from('cu_public_messages').insert({
+   author:data.name,content
+  });
+  if(error)throw error;
+  $('chatInput').value='';
+  data.messages.push({text:content});
+  checkTasks();saveLocal();
+  await loadMessages();
+ }catch(e){alert('Ошибка отправки: '+e.message)}
+}
+
+/* ОБЩИЙ РЕЙТИНГ */
+async function loadRating(){
+ $('ratingList').innerHTML='<p class="muted">Загружаем рейтинг...</p>';
+ try{
+  const {data:players,error}=await db.from('cu_public_players')
+   .select('username,points').order('points',{ascending:false}).limit(100);
+  if(error)throw error;
+  $('ratingList').innerHTML=players.map((p,i)=>`
+   <div class="rank">
+    <b>#${i+1} ${esc(p.username)}</b>
+    <span style="float:right">${Number(p.points)||0} XP</span>
+   </div>`).join('')||'<div class="card muted">Рейтинг пока пуст.</div>';
+ }catch(e){
+  $('ratingList').innerHTML='<div class="card">Ошибка рейтинга: '+esc(e.message)+'</div>';
+ }
+}
+
+/* СОБЫТИЯ */
+function addEvent(){
+ const name=$('eventName').value.trim(),date=$('eventDate').value;
+ if(!name||!date)return alert('Укажи название и дату');
+ data.events.push({name,date});
+ $('eventName').value='';$('eventDate').value='';
+ checkTasks();saveLocal();
+}
+function deleteEvent(i){data.events.splice(i,1);saveLocal()}
+
+/* СЕКУНДОМЕР */
+function timerStart(){
+ if(interval)return;
+ started=Date.now();
+ interval=setInterval(()=>{
+  const t=elapsed+Date.now()-started;
+  $('timerDisplay').textContent=String(Math.floor(t/60000)).padStart(2,'0')+':'+String(Math.floor(t/1000)%60).padStart(2,'0')+'.'+Math.floor(t/100)%10;
+ },100);
+}
+function timerStop(){
+ if(interval){elapsed+=Date.now()-started;clearInterval(interval);interval=null}
+}
+function timerReset(){
+ timerStop();elapsed=0;$('timerDisplay').textContent='00:00.0';
+}
+
+/* ИГРЫ */
 function startGame(type){
-if(cleanup)cleanup();let box=gameArea;box.classList.remove('hidden');
-let title={tic:'Крестики-нолики',memory:'Найди пару',reaction:'Тест реакции',guess:'Угадай число',math:'Математика',typing:'Печатный спринт'}[type];
-box.innerHTML=`<h2>${title}</h2><button class="btn secondary" onclick="closeGame()">Закрыть</button><div id="gameContent"></div>`;
-let c=document.getElementById('gameContent');
-if(type==='tic')ticGame(c);if(type==='memory')memoryGame(c);if(type==='reaction')reactionGame(c);if(type==='guess')guessGame(c);if(type==='math')mathGame(c);if(type==='typing')typingGame(c);
+ if(cleanup){cleanup();cleanup=null}
+ const titles={tic:'Крестики-нолики',memory:'Найди пару',reaction:'Тест реакции',guess:'Угадай число',math:'Математика',typing:'Печатный спринт'};
+ const box=$('gameArea');
+ box.classList.remove('hidden');
+ box.innerHTML=`<h2>${titles[type]}</h2><button class="btn secondary" onclick="closeGame()">Закрыть</button><div id="gameContent"></div>`;
+ const c=$('gameContent');
+ if(type==='tic')ticGame(c);
+ if(type==='memory')memoryGame(c);
+ if(type==='reaction')reactionGame(c);
+ if(type==='guess')guessGame(c);
+ if(type==='math')mathGame(c);
+ if(type==='typing')typingGame(c);
 }
-function closeGame(){if(cleanup)cleanup();gameArea.classList.add('hidden')}
-function gameWin(n){data.games++;data.points+=n;checkTasks();save();alert('Игра завершена! +'+n+' очков')}
+function closeGame(){
+ if(cleanup){cleanup();cleanup=null}
+ $('gameArea').classList.add('hidden');
+}
+function gameWin(n){
+ data.games++;
+ award(n);
+}
 function ticGame(c){
-let a=Array(9).fill(''),over=false;
-c.innerHTML='<p class="muted">Ты играешь за X.</p><div class="tic" id="ticBoard"></div><p id="ticStatus"></p><button class="btn secondary" onclick="startGame(\\'tic\\')">Заново</button>';
-let board=c.querySelector('#ticBoard'),status=c.querySelector('#ticStatus');
-function won(x){return [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].some(q=>q.every(i=>a[i]===x))}
-function draw(){board.innerHTML=a.map((v,i)=>`<button onclick="window.ticMove(${i})">${v}</button>`).join('')}
-window.ticMove=i=>{if(over||a[i])return;a[i]='X';if(won('X')){over=true;status.textContent='Ты победил!';gameWin(15)}else if(a.every(Boolean)){over=true;status.textContent='Ничья';gameWin(5)}else{let free=a.map((v,i)=>v?null:i).filter(x=>x!==null);a[free[Math.floor(Math.random()*free.length)]]='O';if(won('O')){over=true;status.textContent='Компьютер победил';gameWin(2)}else if(a.every(Boolean)){over=true;status.textContent='Ничья';gameWin(5)}}draw()};
-draw();cleanup=()=>delete window.ticMove;
+ let a=Array(9).fill(''),over=false;
+ c.innerHTML='<p class="muted">Ты играешь за X.</p><div class="tic" id="ticBoard"></div><p id="ticStatus"></p><button class="btn secondary" onclick="startGame(\'tic\')">Заново</button>';
+ const board=$('ticBoard'),status=$('ticStatus');
+ const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+ function won(x){return lines.some(q=>q.every(i=>a[i]===x))}
+ function draw(){board.innerHTML=a.map((v,i)=>`<button onclick="window.ticMove(${i})">${v}</button>`).join('')}
+ window.ticMove=i=>{
+  if(over||a[i])return;
+  a[i]='X';
+  if(won('X')){over=true;status.textContent='Ты победил!';gameWin(15)}
+  else if(a.every(Boolean)){over=true;status.textContent='Ничья';gameWin(5)}
+  else{
+   const free=a.map((v,i)=>v?null:i).filter(x=>x!==null);
+   a[free[Math.floor(Math.random()*free.length)]]='O';
+   if(won('O')){over=true;status.textContent='Компьютер победил'}
+   else if(a.every(Boolean)){over=true;status.textContent='Ничья';gameWin(5)}
+  }
+  draw();
+ };
+ draw();
+ cleanup=()=>delete window.ticMove;
 }
 function memoryGame(c){
-let icons=['🍎','🚀','🎧','⚽','🐱','⭐','🎮','🍕'],a=[...icons,...icons].sort(()=>Math.random()-.5),open=[],done=[],moves=0;
-c.innerHTML='<p class="muted">Найди одинаковые пары.</p><div class="memory" id="memoryBoard"></div><p id="memoryInfo"></p>';
-let b=c.querySelector('#memoryBoard');
-function draw(){b.innerHTML=a.map((v,i)=>`<button onclick="window.memMove(${i})">${open.includes(i)||done.includes(i)?v:'?'}</button>`).join('');c.querySelector('#memoryInfo').textContent='Ходов: '+moves+' · Пар: '+done.length/2+'/8'}
-window.memMove=i=>{if(open.length===2||open.includes(i)||done.includes(i))return;open.push(i);draw();if(open.length===2){moves++;if(a[open[0]]===a[open[1]]){done.push(...open);open=[];draw();if(done.length===16)gameWin(20)}else setTimeout(()=>{open=[];draw()},650)}};
-draw();cleanup=()=>delete window.memMove;
+ const icons=['🍎','🚀','🎧','⚽','🐱','⭐','🎮','🍕'];
+ const a=[...icons,...icons].sort(()=>Math.random()-.5);
+ let open=[],done=[],moves=0,lock=false;
+ c.innerHTML='<p class="muted">Найди одинаковые пары.</p><div class="memory" id="memoryBoard"></div><p id="memoryInfo"></p>';
+ const b=$('memoryBoard');
+ function draw(){
+  b.innerHTML=a.map((v,i)=>`<button onclick="window.memMove(${i})">${open.includes(i)||done.includes(i)?v:'?'}</button>`).join('');
+  $('memoryInfo').textContent='Ходов: '+moves+' · Пар: '+done.length/2+'/8';
+ }
+ window.memMove=i=>{
+  if(lock||open.includes(i)||done.includes(i))return;
+  open.push(i);draw();
+  if(open.length===2){
+   moves++;
+   if(a[open[0]]===a[open[1]]){
+    done.push(...open);open=[];draw();
+    if(done.length===16){gameWin(20);$('memoryInfo').textContent='Победа! Ходов: '+moves}
+   }else{
+    lock=true;
+    setTimeout(()=>{open=[];lock=false;draw()},650);
+   }
+  }
+ };
+ draw();
+ cleanup=()=>delete window.memMove;
 }
 function reactionGame(c){
-c.innerHTML='<p class="muted">Нажми кнопку, когда она станет белой.</p><button id="react" class="btn secondary" style="width:100%;height:100px">Начать</button><p id="reactInfo"></p>';
-let b=c.querySelector('#react'),info=c.querySelector('#reactInfo'),timeout=null,start=0,ready=false,over=false;
-b.onclick=()=>{if(over)return;if(!ready){if(timeout){clearTimeout(timeout);timeout=null;info.textContent='Слишком рано! Нажми начать заново.';b.textContent='Начать заново';return}b.textContent='Жди...';timeout=setTimeout(()=>{ready=true;start=performance.now();b.textContent='ЖМИ!';b.style.background='#eee';b.style.color='#111'},1000+Math.random()*3000)}else{let ms=Math.round(performance.now()-start);over=true;info.textContent='Твоя реакция: '+ms+' мс';b.textContent=ms+' мс';gameWin(ms<300?20:10)}};
-cleanup=()=>{if(timeout)clearTimeout(timeout)};
+ c.innerHTML='<p class="muted">Нажми кнопку, когда она станет белой.</p><button id="react" class="btn secondary" style="width:100%;height:100px">Начать</button><p id="reactInfo"></p>';
+ const b=$('react'),info=$('reactInfo');
+ let timeout=null,start=0,ready=false,over=false;
+ b.onclick=()=>{
+  if(over)return;
+  if(!ready){
+   if(timeout){clearTimeout(timeout);timeout=null;info.textContent='Слишком рано! Попробуй ещё раз.';b.textContent='Начать заново';return}
+   b.textContent='Жди...';
+   timeout=setTimeout(()=>{
+    ready=true;start=performance.now();b.textContent='ЖМИ!';b.style.background='#eee';b.style.color='#111';
+   },1000+Math.random()*3000);
+  }else{
+   const ms=Math.round(performance.now()-start);over=true;
+   info.textContent='Твоя реакция: '+ms+' мс';
+   b.textContent=ms+' мс';
+   gameWin(ms<300?20:10);
+  }
+ };
+ cleanup=()=>{if(timeout)clearTimeout(timeout)};
 }
 function guessGame(c){
-let target=Math.floor(Math.random()*100)+1,tries=0;
-c.innerHTML='<p>Число от 1 до 100</p><input class="field" id="guess" type="number"><button class="btn" id="guessBtn">Проверить</button><p id="guessInfo"></p>';
-c.querySelector('#guessBtn').onclick=()=>{let n=Number(c.querySelector('#guess').value),p=c.querySelector('#guessInfo');if(!n||n>100||n<1){p.textContent='Введи число от 1 до 100';return}tries++;if(n===target){p.textContent='Правильно! Попыток: '+tries;gameWin(Math.max(5,25-tries*2))}else p.textContent=n<target?'Больше ↑':'Меньше ↓'};
+ const target=Math.floor(Math.random()*100)+1;
+ let tries=0,over=false;
+ c.innerHTML='<p>Загадано число от 1 до 100.</p><input class="field" id="guess" type="number" min="1" max="100"><button class="btn" id="guessBtn">Проверить</button><p id="guessInfo"></p>';
+ $('guessBtn').onclick=()=>{
+  if(over)return;
+  const n=Number($('guess').value),p=$('guessInfo');
+  if(!n||n>100||n<1){p.textContent='Введи число от 1 до 100';return}
+  tries++;
+  if(n===target){over=true;p.textContent='Правильно! Попыток: '+tries;gameWin(Math.max(5,25-tries*2))}
+  else p.textContent=n<target?'Больше ↑':'Меньше ↓';
+ };
 }
 function mathGame(c){
-let a=1+Math.floor(Math.random()*20),b=1+Math.floor(Math.random()*20),op=Math.random()>.5?'+':'−',ans=op==='+'?a+b:a-b;
-c.innerHTML=`<h2>${a} ${op} ${b} = ?</h2><input class="field" id="mathAnswer" type="number"><button class="btn" id="mathBtn">Ответить</button><p id="mathInfo"></p>`;
-c.querySelector('#mathBtn').onclick=()=>{if(Number(c.querySelector('#mathAnswer').value)===ans){c.querySelector('#mathInfo').textContent='Правильно!';gameWin(10)}else c.querySelector('#mathInfo').textContent='Неверно. Ответ: '+ans};
+ const a=1+Math.floor(Math.random()*20),b=1+Math.floor(Math.random()*20);
+ const op=Math.random()>.5?'+':'−',ans=op==='+'?a+b:a-b;
+ let over=false;
+ c.innerHTML=`<h2>${a} ${op} ${b} = ?</h2><input class="field" id="mathAnswer" type="number"><button class="btn" id="mathBtn">Ответить</button><p id="mathInfo"></p>`;
+ $('mathBtn').onclick=()=>{
+  if(over)return;
+  if(Number($('mathAnswer').value)===ans){over=true;$('mathInfo').textContent='Правильно!';gameWin(10)}
+  else $('mathInfo').textContent='Неверно, попробуй ещё раз.';
+ };
 }
 function typingGame(c){
-let phrase='Наша дружба делает школьные дни ярче',won=false;
-c.innerHTML=`<p>Перепечатай предложение:</p><h3>${phrase}</h3><textarea class="field" id="typingInput"></textarea><p id="typingInfo"></p>`;
-c.querySelector('#typingInput').oninput=e=>{if(e.target.value===phrase&&!won){won=true;c.querySelector('#typingInfo').textContent='Отлично!';gameWin(15)}else c.querySelector('#typingInfo').textContent=e.target.value.length+'/'+phrase.length};
+ const phrase='Наша дружба делает школьные дни ярче';
+ let won=false;
+ c.innerHTML=`<p>Перепечатай предложение:</p><h3>${phrase}</h3><textarea class="field" id="typingInput"></textarea><p id="typingInfo"></p>`;
+ $('typingInput').oninput=e=>{
+  if(e.target.value===phrase&&!won){won=true;$('typingInfo').textContent='Отлично!';gameWin(15)}
+  else $('typingInfo').textContent=e.target.value.length+'/'+phrase.length;
+ };
 }
+
+/* СТАРТ */
 render();
+(async()=>{
+ status('Подключаем Supabase...');
+ await syncPlayer();
+ await Promise.all([loadPosts(),loadMessages(),loadRating()]);
+})();
 </script>
-
-
 </body>
 </html>
